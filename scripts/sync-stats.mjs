@@ -391,7 +391,7 @@ async function syncCodeChef(current) {
 }
 
 /* ------------------------------------------------------------------ */
-/* 4. GitHub Open Source (REST + GraphQL heatmap when token exists)   */
+/* 4. GitHub Open Source (REST API)                                   */
 /* ------------------------------------------------------------------ */
 async function syncGitHub(currentOpenSource, githubUrl) {
   const handle = getGitHubHandle(githubUrl);
@@ -410,65 +410,6 @@ async function syncGitHub(currentOpenSource, githubUrl) {
       { headers }
     ),
   ]);
-
-  let heatmap = currentOpenSource.heatmap;
-  if (token) {
-    try {
-      const gqlRes = await fetchJson('https://api.github.com/graphql', {
-        method: 'POST',
-        headers: {
-          ...headers,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          query: `
-            query($login: String!) {
-              user(login: $login) {
-                contributionsCollection {
-                  contributionCalendar {
-                    weeks {
-                      contributionDays {
-                        date
-                        contributionCount
-                        contributionLevel
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          `,
-          variables: { login: handle },
-        }),
-      });
-
-      const levelMap = {
-        NONE: 0,
-        FIRST_QUARTILE: 1,
-        SECOND_QUARTILE: 2,
-        THIRD_QUARTILE: 3,
-        FOURTH_QUARTILE: 4,
-      };
-      const weeks =
-        gqlRes?.data?.user?.contributionsCollection?.contributionCalendar?.weeks || [];
-      const recentWeeks = weeks.slice(-26);
-      const cells = [];
-      for (const week of recentWeeks) {
-        for (const day of week.contributionDays || []) {
-          cells.push({
-            date: day.date,
-            count: day.contributionCount,
-            level: levelMap[day.contributionLevel] ?? 0,
-          });
-        }
-      }
-      if (cells.length > 0) heatmap = cells;
-    } catch (err) {
-      console.warn(`[github] Heatmap GraphQL skipped: ${err.message}`);
-    }
-  } else {
-    console.warn('[github] No GITHUB_TOKEN set — skipping GraphQL heatmap (will sync automatically in GitHub Actions).');
-  }
 
   // Build auto-synced orgs while preserving manual entries
   const manualOrgs = (currentOpenSource.orgs || []).filter((o) => o.source !== 'github');
@@ -550,10 +491,8 @@ async function syncGitHub(currentOpenSource, githubUrl) {
     updated: true,
     orgsCount: orgsToUse.length,
     prsCount: syncedRecords.length,
-    heatmapCells: heatmap?.length || 0,
     openSource: {
       ...currentOpenSource,
-      ...(heatmap ? { heatmap } : {}),
       orgs: nextOrgs,
       records: nextRecords,
     },
@@ -573,39 +512,6 @@ function getGitLabHandle(url) {
   if (!url) return '';
   const match = url.match(/gitlab\.gnome\.org\/([^/?#]+)/i);
   return match ? match[1] : '';
-}
-
-function countToLevel(count) {
-  if (count >= 6) return 4;
-  if (count >= 4) return 3;
-  if (count >= 2) return 2;
-  if (count >= 1) return 1;
-  return 0;
-}
-
-function buildCombinedHeatmap(githubMap, gitlabCalendar) {
-  const weeks = 26;
-  const totalDays = weeks * 7;
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const start = new Date(today);
-  start.setDate(today.getDate() - (totalDays - 1));
-
-  const cells = [];
-  for (let i = 0; i < totalDays; i++) {
-    const dt = new Date(start);
-    dt.setDate(start.getDate() + i);
-    const iso = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(
-      dt.getDate()
-    ).padStart(2, '0')}`;
-    const count = (githubMap.get(iso) || 0) + (Number(gitlabCalendar?.[iso]) || 0);
-    cells.push({
-      date: iso,
-      count,
-      level: countToLevel(count),
-    });
-  }
-  return cells;
 }
 
 /* ------------------------------------------------------------------ */
@@ -757,9 +663,6 @@ async function main() {
 
   const summary = [];
   let anySucceeded = false;
-  const githubHeatmapMap = new Map();
-  let hasGithubHeatmap = false;
-  let gitlabCalendar = data.openSource.gnome?.calendar || null;
 
   // 1. Codeforces
   try {
@@ -821,14 +724,8 @@ async function main() {
     if (gh.updated) {
       githubOrgs = gh.openSource.orgs.filter((o) => o.source === 'github');
       githubRecords = gh.openSource.records.filter((r) => r.source === 'github');
-      if (gh.heatmapCells > 0 && Array.isArray(gh.openSource.heatmap)) {
-        hasGithubHeatmap = true;
-        for (const c of gh.openSource.heatmap) {
-          githubHeatmapMap.set(c.date, c.count);
-        }
-      }
       anySucceeded = true;
-      summary.push(`✓ GitHub: ${gh.orgsCount} orgs, ${gh.prsCount} PRs, ${gh.heatmapCells} heatmap days`);
+      summary.push(`✓ GitHub: ${gh.orgsCount} orgs, ${gh.prsCount} PRs`);
     }
   } catch (err) {
     summary.push(`⚠ GitHub skipped (kept previous): ${err.message}`);
@@ -841,7 +738,6 @@ async function main() {
     const gl = await syncGnomeGitLab(data.profile.socials.gitlab);
     if (gl.updated) {
       data.openSource.gnome = gl.stats;
-      gitlabCalendar = gl.stats.calendar;
       gitlabOrgs = [gl.org];
       const mergedMap = new Map(gitlabRecords.map((r) => [r.id, r]));
       for (const rec of gl.records) {
@@ -885,17 +781,6 @@ async function main() {
       return !isHiddenOrg(r.org) && !isHiddenOrg(repoOwner);
     })
     .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-
-  // Build combined 26-week heatmap if either GitHub or GitLab calendar is available
-  if (hasGithubHeatmap || gitlabCalendar) {
-    data.openSource.heatmap = buildCombinedHeatmap(githubHeatmapMap, gitlabCalendar);
-    data.openSource.heatmapSource =
-      hasGithubHeatmap && gitlabCalendar
-        ? 'GitHub + GNOME GitLab'
-        : hasGithubHeatmap
-        ? 'GitHub'
-        : 'GNOME GitLab';
-  }
 
   if (anySucceeded) {
     data.lastSyncedAt = new Date().toISOString();

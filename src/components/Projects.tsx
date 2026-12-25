@@ -47,37 +47,39 @@ export function Projects() {
           </p>
         </div>
 
-        {/* Animated layoutId tab filters */}
-        <div
-          className="inline-flex w-fit flex-wrap rounded-lg border-[1.5px] border-[#262421] bg-[#ebe4d4] p-1 shadow-[2px_2px_0_#262421]"
-          role="tablist"
-          aria-label="Filter projects"
-        >
-          {visibleCategories.map((category) => {
-            const active = activeCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveCategory(category)}
-                className={`relative cursor-pointer rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
-                  active ? 'text-[#262421]' : 'text-[#5a544b] hover:text-[#262421]'
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="project-filter-highlight"
-                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-md border border-[#262421] bg-[#f4e396]"
-                  />
-                )}
-                <span className="relative z-10">{category}</span>
-              </button>
-            );
-          })}
-        </div>
+        {/* Animated layoutId tab filters — shown only when 3+ projects exist */}
+        {data.projects.length > 2 && visibleCategories.length > 2 && (
+          <div
+            className="inline-flex w-fit flex-wrap rounded-lg border-[1.5px] border-[#262421] bg-[#ebe4d4] p-1 shadow-[2px_2px_0_#262421]"
+            role="tablist"
+            aria-label="Filter projects"
+          >
+            {visibleCategories.map((category) => {
+              const active = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveCategory(category)}
+                  className={`relative cursor-pointer rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
+                    active ? 'text-[#262421]' : 'text-[#5a544b] hover:text-[#262421]'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="project-filter-highlight"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-md border border-[#262421] bg-[#f4e396]"
+                    />
+                  )}
+                  <span className="relative z-10">{category}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Editorial Bento Grid — balanced 2-col for 2 projects, featured hero card for 3+ */}

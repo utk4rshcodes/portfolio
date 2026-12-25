@@ -47,7 +47,7 @@ export interface ProjectItem {
   year: string;
   role: string;
   tags: string[];
-  visual: 'pulseboard' | 'patchwork' | 'forma' | 'ledger' | 'hackathon' | 'game';
+  visual: 'hackathon' | 'game';
   liveUrl: string;
   repoUrl: string;
   featured?: boolean;
@@ -58,12 +58,6 @@ export interface ProjectItem {
     highlights: string[];
     metrics: { label: string; value: string }[];
   };
-}
-
-export interface OpenSourceHeatmapCell {
-  date: string;
-  count: number;
-  level: number;
 }
 
 export interface OpenSourceOrg {
@@ -181,8 +175,6 @@ export interface PortfolioData {
   openSource: {
     summaryNote: string;
     hiddenOrgs?: string[];
-    heatmapSource?: string;
-    heatmap?: OpenSourceHeatmapCell[];
     gnome?: GnomeStats;
     orgs: OpenSourceOrg[];
     records: OpenSourceRecord[];

@@ -165,6 +165,10 @@ export function OpenSource() {
     (r) => r.status === 'Issue' || r.status === 'Docs' || r.status === 'Closed'
   ).length;
 
+  const visibleStatusFilters = STATUS_FILTERS.filter(
+    (status) => status === 'All' || openSource.records.some((r) => r.status === status)
+  );
+
   const filteredRecords = openSource.records.filter((record) => {
     const matchesStatus = filter === 'All' || record.status === filter;
     const matchesOrg = selectedOrg === 'All' || record.org === selectedOrg;
@@ -451,7 +455,7 @@ export function OpenSource() {
             role="tablist"
             aria-label="Filter open source records"
           >
-            {STATUS_FILTERS.map((status) => {
+            {visibleStatusFilters.map((status) => {
               const active = filter === status;
               return (
                 <button
@@ -481,15 +485,20 @@ export function OpenSource() {
         <div className="paper-card overflow-hidden rounded-xl bg-[#fffdf8]">
           {previewRecords.length === 0 ? (
             <div className="px-6 py-10 text-center text-sm text-[#5a544b]">
-              No records match this filter yet. Try clearing the filter or adding one in{' '}
-              <button
-                type="button"
-                onClick={openStudio}
-                className="cursor-pointer font-semibold text-[#a63a2b] underline"
-              >
-                Edit Notes
-              </button>
-              .
+              No records match this filter yet.
+              {isEditMode && (
+                <>
+                  {' '}Add one in{' '}
+                  <button
+                    type="button"
+                    onClick={openStudio}
+                    className="cursor-pointer font-semibold text-[#a63a2b] underline"
+                  >
+                    Edit Notes
+                  </button>
+                  .
+                </>
+              )}
             </div>
           ) : (
             <AnimatePresence mode="popLayout">
@@ -587,7 +596,7 @@ export function OpenSource() {
                       role="tablist"
                       aria-label="Filter archive by status"
                     >
-                      {STATUS_FILTERS.map((status) => {
+                      {visibleStatusFilters.map((status) => {
                         const active = archiveFilter === status;
                         return (
                           <button

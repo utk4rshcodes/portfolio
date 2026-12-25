@@ -47,11 +47,7 @@ function RatingSparkline({
 }) {
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   if (points.length < 2) {
-    return (
-      <div className="mt-4 flex h-[76px] items-center justify-center rounded-lg border border-dashed border-[#262421]/25 bg-[#fffdf8] font-mono text-[11px] text-[#857e71]">
-        Contest history fills in after 2+ rated contests
-      </div>
-    );
+    return null;
   }
   const w = 240;
   const h = 58;
@@ -243,6 +239,19 @@ export function CompetitiveProgramming() {
     filter === 'all' ? cp.logs : cp.logs.filter((entry) => entry.platform === filter);
   const previewLogs = filteredLogs.slice(0, PREVIEW_LIMIT);
   const hiddenCount = Math.max(0, filteredLogs.length - previewLogs.length);
+
+  const visiblePlatformTabs = (
+    [
+      { id: 'all', label: 'All' },
+      { id: 'leetcode', label: 'LeetCode' },
+      { id: 'codeforces', label: 'Codeforces' },
+      { id: 'codechef', label: 'CodeChef' },
+    ] as const
+  ).filter((tab) => tab.id === 'all' || cp.logs.some((entry) => entry.platform === tab.id));
+
+  const visibleKindFilters = KIND_FILTERS.filter(
+    (kind) => kind === 'All' || cp.logs.some((entry) => entry.kind === kind)
+  );
 
   const archiveLogs = useMemo(() => {
     const q = archiveQuery.trim().toLowerCase();
@@ -646,57 +655,57 @@ export function CompetitiveProgramming() {
             </p>
           </div>
 
-          <div
-            className="inline-flex w-fit flex-wrap rounded-lg border-[1.5px] border-[#262421] bg-[#ebe4d4] p-1 shadow-[2px_2px_0_#262421]"
-            role="tablist"
-            aria-label="Filter CP log by platform"
-          >
-            {(
-              [
-                { id: 'all', label: 'All' },
-                { id: 'leetcode', label: 'LeetCode' },
-                { id: 'codeforces', label: 'Codeforces' },
-                { id: 'codechef', label: 'CodeChef' },
-              ] as const
-            ).map((tab) => {
-              const active = filter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setFilter(tab.id)}
-                  className={`relative cursor-pointer rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
-                    active ? 'text-[#262421]' : 'text-[#5a544b] hover:text-[#262421]'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="cp-filter-pill"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-md border border-[#262421] bg-[#f4e396]"
-                    />
-                  )}
-                  <span className="relative z-10">{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
+          {visiblePlatformTabs.length > 2 && (
+            <div
+              className="inline-flex w-fit flex-wrap rounded-lg border-[1.5px] border-[#262421] bg-[#ebe4d4] p-1 shadow-[2px_2px_0_#262421]"
+              role="tablist"
+              aria-label="Filter CP log by platform"
+            >
+              {visiblePlatformTabs.map((tab) => {
+                const active = filter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setFilter(tab.id)}
+                    className={`relative cursor-pointer rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      active ? 'text-[#262421]' : 'text-[#5a544b] hover:text-[#262421]'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="cp-filter-pill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-md border border-[#262421] bg-[#f4e396]"
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         <div className="paper-card overflow-hidden rounded-xl bg-[#fffdf8]">
           {previewLogs.length === 0 ? (
             <div className="px-6 py-10 text-center text-sm text-[#5a544b]">
-              No entries yet for this platform. Add one in{' '}
-              <button
-                type="button"
-                onClick={openStudio}
-                className="cursor-pointer font-semibold text-[#a63a2b] underline"
-              >
-                Edit Notes
-              </button>
-              .
+              No entries yet for this platform.
+              {isEditMode && (
+                <>
+                  {' '}Add one in{' '}
+                  <button
+                    type="button"
+                    onClick={openStudio}
+                    className="cursor-pointer font-semibold text-[#a63a2b] underline"
+                  >
+                    Edit Notes
+                  </button>
+                  .
+                </>
+              )}
             </div>
           ) : (
             <AnimatePresence mode="popLayout">
@@ -708,12 +717,10 @@ export function CompetitiveProgramming() {
             </AnimatePresence>
           )}
 
-          {cp.logs.length > 0 && (
+          {cp.logs.length > PREVIEW_LIMIT && (
             <div className="flex flex-wrap items-center justify-between gap-3 border-t-[1.5px] border-dashed border-[#262421]/25 bg-[#f4efe2] px-5 py-3.5">
               <span className="font-mono text-xs text-[#5a544b]">
-                {hiddenCount > 0
-                  ? `+${hiddenCount} more ${hiddenCount === 1 ? 'entry' : 'entries'} in the archive`
-                  : `All ${cp.logs.length} ${cp.logs.length === 1 ? 'entry' : 'entries'} available in searchable archive view`}
+                +{hiddenCount} more {hiddenCount === 1 ? 'entry' : 'entries'} in the archive
               </span>
               <button
                 type="button"
@@ -785,62 +792,59 @@ export function CompetitiveProgramming() {
                       />
                     </div>
 
-                    <div
-                      className="inline-flex w-fit flex-wrap rounded-lg border-[1.5px] border-[#262421] bg-[#ebe4d4] p-1"
-                      role="tablist"
-                      aria-label="Filter archive by platform"
-                    >
-                      {(
-                        [
-                          { id: 'all', label: 'All' },
-                          { id: 'leetcode', label: 'LeetCode' },
-                          { id: 'codeforces', label: 'Codeforces' },
-                          { id: 'codechef', label: 'CodeChef' },
-                        ] as const
-                      ).map((tab) => {
-                        const active = archivePlatform === tab.id;
+                    {visiblePlatformTabs.length > 2 && (
+                      <div
+                        className="inline-flex w-fit flex-wrap rounded-lg border-[1.5px] border-[#262421] bg-[#ebe4d4] p-1"
+                        role="tablist"
+                        aria-label="Filter archive by platform"
+                      >
+                        {visiblePlatformTabs.map((tab) => {
+                          const active = archivePlatform === tab.id;
+                          return (
+                            <button
+                              key={tab.id}
+                              type="button"
+                              role="tab"
+                              aria-selected={active}
+                              onClick={() => setArchivePlatform(tab.id)}
+                              className={`cursor-pointer rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
+                                active
+                                  ? 'border border-[#262421] bg-[#f4e396] text-[#262421]'
+                                  : 'text-[#5a544b] hover:text-[#262421]'
+                              }`}
+                            >
+                              {tab.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+
+                  {visibleKindFilters.length > 2 && (
+                    <div className="flex flex-wrap items-center gap-1.5 border-t border-dashed border-[#262421]/20 pt-3">
+                      <span className="mr-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5a544b]">
+                        Kind:
+                      </span>
+                      {visibleKindFilters.map((kind) => {
+                        const active = archiveKind === kind;
                         return (
                           <button
-                            key={tab.id}
+                            key={kind}
                             type="button"
-                            role="tab"
-                            aria-selected={active}
-                            onClick={() => setArchivePlatform(tab.id)}
-                            className={`cursor-pointer rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
+                            onClick={() => setArchiveKind(kind)}
+                            className={`cursor-pointer rounded border px-2.5 py-0.5 font-mono text-xs transition-colors ${
                               active
-                                ? 'border border-[#262421] bg-[#f4e396] text-[#262421]'
-                                : 'text-[#5a544b] hover:text-[#262421]'
+                                ? 'border-[#262421] bg-[#f4e396] font-semibold text-[#262421]'
+                                : 'border-[#262421]/25 bg-[#f1ebdc] text-[#4e4941] hover:border-[#262421]'
                             }`}
                           >
-                            {tab.label}
+                            {kind}
                           </button>
                         );
                       })}
                     </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-1.5 border-t border-dashed border-[#262421]/20 pt-3">
-                    <span className="mr-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5a544b]">
-                      Kind:
-                    </span>
-                    {KIND_FILTERS.map((kind) => {
-                      const active = archiveKind === kind;
-                      return (
-                        <button
-                          key={kind}
-                          type="button"
-                          onClick={() => setArchiveKind(kind)}
-                          className={`cursor-pointer rounded border px-2.5 py-0.5 font-mono text-xs transition-colors ${
-                            active
-                              ? 'border-[#262421] bg-[#f4e396] font-semibold text-[#262421]'
-                              : 'border-[#262421]/25 bg-[#f1ebdc] text-[#4e4941] hover:border-[#262421]'
-                          }`}
-                        >
-                          {kind}
-                        </button>
-                      );
-                    })}
-                  </div>
+                  )}
                 </div>
 
                 <div className="paper-card overflow-hidden rounded-xl bg-[#fffdf8]">

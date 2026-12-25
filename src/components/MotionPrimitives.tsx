@@ -127,7 +127,7 @@ export function TapeMarquee({ items }: { items: string[] }) {
 
 /** Rotating circular ink rubber stamp that also subtly reacts to scroll */
 export function RubberStamp({
-  text = 'OPEN TO WORK • BUILD • SHIP • OSS • ',
+  text = 'IIIT KOTA • OSS • CP • 2026 • ',
   center = '2026',
 }: {
   text?: string;

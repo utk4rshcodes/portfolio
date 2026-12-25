@@ -114,7 +114,7 @@ export function Contact() {
                   Let&apos;s build something together.
                 </h2>
                 <p className="mt-3 max-w-md text-sm leading-relaxed text-[#5a544b] sm:text-base">
-                  Open to internships, full-time roles, open source collaborations, or chatting
+                  Open to internships, hackathons, open source collaborations, or chatting
                   about competitive programming and engineering.
                 </p>
 

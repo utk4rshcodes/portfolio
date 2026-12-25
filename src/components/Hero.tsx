@@ -5,8 +5,6 @@ import {
   Code2,
   Copy,
   FolderGit2,
-  Move,
-  Terminal,
   Trophy,
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
@@ -20,20 +18,20 @@ import {
 import { RubberStamp, TapeMarquee } from './MotionPrimitives';
 
 const CYCLING_ROLES = [
-  'Full-Stack Developer',
+  'Web Builder',
   'Open Source Contributor',
   'Competitive Programmer',
-  'Systems Tinkerer',
+  'AI & Data Engg. Student',
 ];
 
 const MARQUEE_ITEMS = [
-  'React & TypeScript',
-  'Node.js & PostgreSQL',
-  'Open Source Contributor',
-  'LeetCode · Codeforces · CodeChef',
-  'System Design & CLI Tools',
-  'C++ · Python · Go',
-  'Building in Public',
+  'HTML & CSS',
+  'JavaScript & TypeScript',
+  'React & Tailwind CSS',
+  'GNOME · RISC-V · Kubeflow · PipeCD',
+  'C++ & Python',
+  'DSA & Competitive Programming',
+  'IIIT Kota · AI & Data Engg.',
 ];
 
 function useTypewriter(words: string[]) {
@@ -78,7 +76,7 @@ export function Hero() {
 
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedSnippet, setCopiedSnippet] = useState(false);
-  const [activeTab, setActiveTab] = useState<'profile' | 'stats' | 'cli'>('profile');
+  const [activeTab, setActiveTab] = useState<'profile' | 'stats'>('profile');
 
   const mergedCount = openSource.records.filter((r) => r.status === 'Merged').length;
   const totalCpSolved = cp.leetcode.solved + cp.codeforces.solved + cp.codechef.solved;
@@ -98,6 +96,19 @@ export function Hero() {
     }
   }
 
+  const lcSummary =
+    cp.leetcode.rating > 0
+      ? `${cp.leetcode.rating} (${cp.leetcode.solved} solved)`
+      : `${cp.leetcode.solved} solved (unrated)`;
+  const cfSummary =
+    cp.codeforces.rating > 0
+      ? `${cp.codeforces.rating} · ${cp.codeforces.rank}`
+      : `${cp.codeforces.solved} solved (unrated)`;
+  const ccSummary =
+    cp.codechef.rating > 0
+      ? `${cp.codechef.rating} · ${cp.codechef.stars}★`
+      : `${cp.codechef.solved} solved (unrated)`;
+
   const profileSnippet = `// ${profile.name} — developer notebook
 const me = {
   role: "${profile.role}",
@@ -107,20 +118,13 @@ const me = {
   cpSolved: ${totalCpSolved}, // LC + CF + CC
 };`;
 
-  const statsSnippet = `// Live snapshot from portfolioData.json
-leetcode   → ${cp.leetcode.rating} (${cp.leetcode.solved} solved)
-codeforces → ${cp.codeforces.rating} · ${cp.codeforces.rank}
-codechef   → ${cp.codechef.rating} · ${cp.codechef.stars}★ (${cp.codechef.division})
+  const statsSnippet = `// Current snapshot
+leetcode   → ${lcSummary}
+codeforces → ${cfSummary}
+codechef   → ${ccSummary}
 oss_orgs   → ${openSource.orgs.map((o) => o.handle).join(', ')}`;
 
-  const cliSnippet = `$ gh pr list --author @me --state merged
-  ✓ ${mergedCount} merged PRs across ${openSource.orgs.length} orgs
-
-$ cp status --all
-  ✓ LC ${cp.leetcode.rating} | CF ${cp.codeforces.rating} | CC ${cp.codechef.stars}★`;
-
-  const currentSnippet =
-    activeTab === 'profile' ? profileSnippet : activeTab === 'stats' ? statsSnippet : cliSnippet;
+  const currentSnippet = activeTab === 'profile' ? profileSnippet : statsSnippet;
 
   return (
     <>
@@ -232,7 +236,6 @@ $ cp status --all
                   [
                     { id: 'profile', label: 'profile.ts', icon: Code2 },
                     { id: 'stats', label: 'Live Snapshot', icon: Trophy },
-                    { id: 'cli', label: 'shell.sh', icon: Terminal },
                   ] as const
                 ).map((t) => {
                   const Icon = t.icon;
@@ -268,11 +271,7 @@ $ cp status --all
                     <span className="h-2.5 w-2.5 rounded-full border border-[#262421]/50 bg-[#f4e396]" />
                     <span className="h-2.5 w-2.5 rounded-full border border-[#262421]/50 bg-[#9ecaa9]" />
                     <span className="ml-2 font-mono text-[11px] font-semibold text-[#a63a2b]">
-                      {activeTab === 'profile'
-                        ? 'src/data/portfolioData.json'
-                        : activeTab === 'stats'
-                        ? 'OSS + CP Snapshot'
-                        : 'terminal — zsh'}
+                      {activeTab === 'profile' ? 'about-me.ts' : 'OSS + CP Snapshot'}
                     </span>
                   </div>
                   <button
@@ -326,31 +325,19 @@ $ cp status --all
                       )}
                       {activeTab === 'stats' && (
                         <code>
-                          <span className="text-[#286449]">// Live from portfolioData.json</span>
+                          <span className="text-[#286449]">// Current snapshot</span>
                           {'\n'}
                           <span className="font-semibold text-[#9a5409]">leetcode</span>
-                          {'   '}→ {cp.leetcode.rating} ({cp.leetcode.solved} solved · {cp.leetcode.badge})
+                          {'   '}→ {lcSummary}
                           {'\n'}
                           <span className="font-semibold text-[#2a4861]">codeforces</span>
-                          {' '}→ {cp.codeforces.rating} · {cp.codeforces.rank}
+                          {' '}→ {cfSummary}
                           {'\n'}
                           <span className="font-semibold text-[#a63a2b]">codechef</span>
-                          {'   '}→ {cp.codechef.rating} · {cp.codechef.stars}★ ({cp.codechef.division})
+                          {'   '}→ {ccSummary}
                           {'\n'}
                           <span className="font-semibold text-[#286449]">oss_orgs</span>
                           {'   '}→ {openSource.orgs.map((o) => o.handle).join(', ')}
-                        </code>
-                      )}
-                      {activeTab === 'cli' && (
-                        <code>
-                          <span className="text-[#a63a2b]">$</span> gh pr list --author @me --state merged
-                          {'\n'}
-                          {'  '}<span className="text-[#286449]">✓</span> {mergedCount} merged PRs across {openSource.orgs.length} orgs
-                          {'\n\n'}
-                          <span className="text-[#a63a2b]">$</span> cp status --all
-                          {'\n'}
-                          {'  '}<span className="text-[#286449]">✓</span> LC {cp.leetcode.rating} | CF {cp.codeforces.rating} | CC {cp.codechef.stars}★
-                          <span className="animate-caret ml-1 inline-block h-3.5 w-[7px] align-middle bg-[#262421]/70" />
                         </code>
                       )}
                     </motion.pre>
@@ -411,11 +398,7 @@ $ cp status --all
                   className="tape-strip pointer-events-none absolute -top-3 left-1/2 z-10 h-6 w-16 -translate-x-1/2 rotate-[1deg]"
                   aria-hidden="true"
                 />
-                <div className="sticky-note rounded-sm px-6 py-6 text-center">
-                  <div className="mb-1 flex items-center justify-center gap-1 font-mono text-[10px] uppercase tracking-wider text-[#7e6a26]">
-                    <Move className="h-3 w-3" />
-                    <span>drag me</span>
-                  </div>
+                <div className="sticky-note rounded-sm px-6 py-6 text-center" title="Drag to move">
                   <h2 className="font-display text-xl font-bold text-[#262421]">
                     {profile.stickyTitle}
                   </h2>
@@ -459,12 +442,12 @@ $ cp status --all
                   className="tape-strip pointer-events-none absolute -top-2.5 left-1/2 z-10 h-5 w-12 -translate-x-1/2 rotate-[-3deg]"
                   aria-hidden="true"
                 />
-                <div className="sticky-note-mint rounded-sm px-4 py-3 text-left">
+                <div className="sticky-note-mint rounded-sm px-4 py-3 text-left" title="Drag to move">
                   <div className="font-mono text-[9px] font-semibold uppercase tracking-wider text-[#286449]">
-                    Next Milestone
+                    IIIT Kota · AI &amp; Data Engg.
                   </div>
                   <p className="mt-0.5 font-display text-sm font-semibold text-[#262421]">
-                    Ship 5 more PRs &amp; hit {cp.codeforces.rating + 100}+ on CF!
+                    {profile.goals?.[0] || 'Building, learning & contributing upstream.'}
                   </p>
                 </div>
               </motion.div>
