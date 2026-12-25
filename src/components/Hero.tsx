@@ -460,9 +460,9 @@ oss_orgs   → ${openSource.orgs.map((o) => o.handle).join(', ')}`;
                 drag
                 dragConstraints={{ top: -80, bottom: 90, left: -120, right: 90 }}
                 dragElastic={0.18}
-                whileHover={{ rotate: 0, scale: 1.02 }}
-                whileDrag={{ scale: 1.06, rotate: 3, zIndex: 40, cursor: 'grabbing' }}
-                className="relative z-20 w-full max-w-[310px] cursor-grab select-none rotate-[-2deg]"
+                whileHover={{ y: -3 }}
+                whileDrag={{ zIndex: 40, cursor: 'grabbing' }}
+                className="paper-peel relative z-20 w-full max-w-[310px] cursor-grab select-none"
               >
                 <div
                   className="tape-strip pointer-events-none absolute -top-3 left-1/2 z-10 h-6 w-16 -translate-x-1/2 rotate-[1deg]"
@@ -548,9 +548,9 @@ oss_orgs   → ${openSource.orgs.map((o) => o.handle).join(', ')}`;
                 drag
                 dragConstraints={{ top: -110, bottom: 70, left: -120, right: 100 }}
                 dragElastic={0.18}
-                whileHover={{ rotate: 0, scale: 1.03 }}
-                whileDrag={{ scale: 1.06, rotate: -2, zIndex: 40, cursor: 'grabbing' }}
-                className="relative z-10 -mt-3 ml-auto mr-2 w-56 cursor-grab select-none rotate-[3.5deg]"
+                whileHover={{ y: -3 }}
+                whileDrag={{ zIndex: 40, cursor: 'grabbing' }}
+                className="paper-peel relative z-10 -mt-2 ml-auto mr-2 w-56 cursor-grab select-none"
               >
                 <div
                   className="tape-strip pointer-events-none absolute -top-2.5 left-1/2 z-10 h-5 w-12 -translate-x-1/2 rotate-[-3deg]"

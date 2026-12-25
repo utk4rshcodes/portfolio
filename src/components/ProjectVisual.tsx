@@ -39,14 +39,12 @@ export function ProjectVisual({ variant }: { variant: ProjectItem['visual'] }) {
               <div className="truncate opacity-80">Input</div>
             </div>
             <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[var(--terracotta)]" />
-            <motion.div
-              animate={{ scale: [1, 1.03, 1] }}
-              transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+            <div
               className="min-w-0 flex-[1.25] rounded border-[1.5px] border-[var(--sage-ink)] bg-[var(--badge-green-bg)] px-1.5 py-2 text-center font-bold text-[var(--sage-ink)]"
             >
               <div className="truncate">Security</div>
               <div className="truncate opacity-85">Checks</div>
-            </motion.div>
+            </div>
             <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[var(--sage-ink)]" />
             <div className="min-w-0 flex-1 rounded border border-[var(--ink-border-soft)] bg-[var(--badge-blue-bg)] px-1.5 py-2 text-center font-semibold text-[var(--slate-ink)]">
               <div className="truncate">AI</div>
@@ -87,17 +85,17 @@ export function ProjectVisual({ variant }: { variant: ProjectItem['visual'] }) {
       {/* 4 classic Raja-Mantri-Chor-Sipahi parchment chits */}
       <div className="my-2.5 flex flex-1 items-center justify-center gap-1.5 rounded-lg border-[1.5px] border-[var(--ink-border-soft)] bg-[var(--paper-card)] px-2.5 py-4 sm:gap-2 sm:px-3">
         {[
-          { label: 'Raja', pts: '1000', bg: 'var(--badge-yellow-bg)', rotate: -5 },
-          { label: 'Mantri', pts: '800', bg: 'var(--badge-blue-bg)', rotate: 3 },
-          { label: 'Sipahi', pts: '500', bg: 'var(--badge-green-bg)', rotate: -2 },
-          { label: 'Chor', pts: '0', bg: 'var(--badge-red-bg)', rotate: 5 },
+          { label: 'Raja', pts: '1000', bg: 'var(--badge-yellow-bg)' },
+          { label: 'Mantri', pts: '800', bg: 'var(--badge-blue-bg)' },
+          { label: 'Sipahi', pts: '500', bg: 'var(--badge-green-bg)' },
+          { label: 'Chor', pts: '0', bg: 'var(--badge-red-bg)' },
         ].map((chit, i) => (
           <motion.div
             key={chit.label}
             animate={{ y: [0, i % 2 === 0 ? -4 : 3, 0] }}
             transition={{ duration: 2.8 + i * 0.35, repeat: Infinity, ease: 'easeInOut' }}
-            style={{ backgroundColor: chit.bg, rotate: `${chit.rotate}deg` }}
-            className="flex h-[4.75rem] min-w-0 flex-1 flex-col items-center justify-center rounded-md border-[1.5px] border-[var(--ink-border-soft)] px-0.5 shadow-[2px_2px_0_var(--ink-shadow)] transition-transform group-hover:scale-105"
+            style={{ backgroundColor: chit.bg }}
+            className="flex h-[4.75rem] min-w-0 flex-1 flex-col items-center justify-center rounded-md border-[1.5px] border-[var(--ink-border-soft)] px-0.5 shadow-[2px_2px_0_var(--ink-shadow)] transition-transform group-hover:-translate-y-0.5"
           >
             <span className="font-display text-[11px] font-bold text-[var(--ink)] sm:text-xs">
               {chit.label}

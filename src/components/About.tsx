@@ -42,10 +42,10 @@ export function About() {
           </div>
 
           <div className="mt-7 grid grid-cols-2 gap-3.5">
-            {profile.quickFacts.map((fact, idx) => (
+            {profile.quickFacts.map((fact) => (
               <motion.div
                 key={fact.label}
-                whileHover={{ y: -3, rotate: idx % 2 === 0 ? -0.8 : 0.8 }}
+                whileHover={{ y: -3 }}
                 className="paper-card-warm rounded-xl p-3.5"
               >
                 <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
@@ -60,8 +60,8 @@ export function About() {
 
           {profile.goals && profile.goals.length > 0 && (
             <motion.div
-              whileHover={{ rotate: 0, y: -2 }}
-              className="relative mt-7 rotate-[-0.8deg]"
+              whileHover={{ y: -2 }}
+              className="paper-peel relative mt-7"
             >
               <div
                 className="tape-strip pointer-events-none absolute -top-2.5 left-1/2 z-10 h-5 w-14 -translate-x-1/2 rotate-[1.5deg]"
@@ -190,7 +190,7 @@ export function About() {
                 {group.items.map((item) => (
                   <motion.span
                     key={item}
-                    whileHover={{ y: -2, rotate: -2 }}
+                    whileHover={{ y: -2 }}
                     className="cursor-default rounded border border-[var(--ink-border-soft)] bg-[var(--paper-warm)] px-2.5 py-1 font-mono text-xs text-[var(--ink)] transition-colors hover:bg-[var(--badge-yellow-bg)]"
                   >
                     {item}

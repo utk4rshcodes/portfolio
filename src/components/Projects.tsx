@@ -106,12 +106,12 @@ export function Projects() {
               <motion.article
                 layout
                 key={project.id}
-                initial={{ opacity: 0, y: 22, rotate: idx % 2 === 0 ? -1.4 : 1.4 }}
-                whileInView={{ opacity: 1, y: 0, rotate: idx % 2 === 0 ? -0.6 : 0.6 }}
-                exit={{ opacity: 0, scale: 0.95 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 10 }}
                 viewport={{ once: true, amount: 'some' }}
-                whileHover={{ y: -6, rotate: 0, scale: 1.01 }}
-                transition={{ type: 'spring', stiffness: 280, damping: 22, delay: idx * 0.04 }}
+                whileHover={{ y: -5 }}
+                transition={{ duration: 0.25, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
                 className={`group paper-peel relative ${
                   isHeroFeature ? 'md:col-span-2 lg:col-span-3' : ''
                 }`}

@@ -499,11 +499,11 @@ export function OpenSource() {
             return (
               <motion.div
                 key={org.id}
-                initial={{ opacity: 0, y: 20, rotate: idx % 2 === 0 ? -1.4 : 1.4 }}
-                whileInView={{ opacity: 1, y: 0, rotate: idx % 2 === 0 ? -0.6 : 0.6 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 'some' }}
-                whileHover={{ y: -6, rotate: 0, scale: 1.015 }}
-                transition={{ type: 'spring', stiffness: 280, damping: 22, delay: idx * 0.04 }}
+                whileHover={{ y: -5 }}
+                transition={{ duration: 0.25, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
                 className="paper-peel relative pt-2"
               >
                 <div className="pointer-events-none absolute -top-2 left-1/2 z-10 -translate-x-1/2">

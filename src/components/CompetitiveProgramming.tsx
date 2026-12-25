@@ -332,11 +332,11 @@ export function CompetitiveProgramming() {
       <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* LeetCode */}
         <motion.div
-          initial={{ opacity: 0, y: 18, rotate: -0.5 }}
-          whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
-          whileHover={{ y: -4, rotate: -0.35 }}
-          transition={{ duration: 0.4 }}
+          whileHover={{ y: -4 }}
+          transition={{ duration: 0.28 }}
           className="paper-card flex flex-col overflow-hidden rounded-xl"
         >
           <div className="flex items-center justify-between gap-2 border-b-[1.5px] border-[var(--ink-border-soft)] bg-[var(--badge-yellow-bg)] px-5 py-3">
@@ -433,11 +433,11 @@ export function CompetitiveProgramming() {
 
         {/* Codeforces */}
         <motion.div
-          initial={{ opacity: 0, y: 18, rotate: 0.4 }}
-          whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
-          whileHover={{ y: -4, rotate: 0.3 }}
-          transition={{ duration: 0.4, delay: 0.08 }}
+          whileHover={{ y: -4 }}
+          transition={{ duration: 0.28, delay: 0.06 }}
           className="paper-card flex flex-col overflow-hidden rounded-xl"
         >
           <div className="flex items-center justify-between gap-2 border-b-[1.5px] border-[var(--ink-border-soft)] bg-[var(--badge-blue-bg)] px-5 py-3">
@@ -538,11 +538,11 @@ export function CompetitiveProgramming() {
 
         {/* CodeChef */}
         <motion.div
-          initial={{ opacity: 0, y: 18, rotate: -0.4 }}
-          whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
-          whileHover={{ y: -4, rotate: -0.3 }}
-          transition={{ duration: 0.4, delay: 0.14 }}
+          whileHover={{ y: -4 }}
+          transition={{ duration: 0.28, delay: 0.12 }}
           className="paper-card flex flex-col overflow-hidden rounded-xl"
         >
           <div className="flex items-center justify-between gap-2 border-b-[1.5px] border-[var(--ink-border-soft)] bg-[var(--badge-red-bg)] px-5 py-3">
