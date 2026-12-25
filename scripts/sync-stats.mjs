@@ -514,14 +514,30 @@ function getGitLabHandle(url) {
   return match ? match[1] : '';
 }
 
+async function fetchGnomeMrMeta(mrUrl) {
+  const cleanUrl = mrUrl.split('#')[0];
+  const html = await fetchText(cleanUrl, {
+    headers: { 'User-Agent': USER_AGENT, Accept: 'text/html' },
+  });
+  const stateRaw = html.match(/data-state="(merged|opened|closed)"/i)?.[1]?.toLowerCase() || '';
+  const rawTitle = decodeXmlEntities(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  // GitLab title format: "Fix foo (!306) · Merge requests · GNOME / repo · GitLab"
+  const cleanTitle = rawTitle.replace(/\s*\(!\d+\)\s*·\s*Merge requests[\s\S]*$/i, '').trim();
+  const status =
+    stateRaw === 'merged' ? 'Merged' : stateRaw === 'closed' ? 'Closed' : stateRaw === 'opened' ? 'Open' : null;
+  return { cleanUrl, status, title: cleanTitle };
+}
+
 /* ------------------------------------------------------------------ */
-/* 5. GNOME GitLab (Public calendar.json + Atom activity feed)        */
+/* 5. GNOME GitLab (calendar.json + Atom + activity.json + MR states) */
 /* ------------------------------------------------------------------ */
-async function syncGnomeGitLab(gitlabUrl) {
+async function syncGnomeGitLab(gitlabUrl, existingRecords = []) {
   const handle = getGitLabHandle(gitlabUrl);
   if (!handle) return { updated: false, reason: 'No GNOME GitLab handle set' };
 
-  const [calendar, atomXml] = await Promise.all([
+  const [calendar, atomXml, activityJson] = await Promise.all([
     fetchJson(`https://gitlab.gnome.org/users/${encodeURIComponent(handle)}/calendar.json`),
     fetchText(`https://gitlab.gnome.org/${encodeURIComponent(handle)}.atom`, {
       headers: {
@@ -529,6 +545,9 @@ async function syncGnomeGitLab(gitlabUrl) {
         Accept: 'application/atom+xml, text/xml',
       },
     }),
+    fetchJson(`https://gitlab.gnome.org/users/${encodeURIComponent(handle)}/activity.json?limit=60`, {
+      headers: { Accept: 'application/json' },
+    }).catch(() => ({ html: '' })),
   ]);
 
   const calendarEntries = Object.entries(calendar || {});
@@ -539,6 +558,22 @@ async function syncGnomeGitLab(gitlabUrl) {
   const projectsSet = new Set();
   const mrMap = new Map();
   const issueMap = new Map();
+
+  // Seed with previously tracked GNOME MRs so older MRs keep getting status updates
+  for (const prev of existingRecords) {
+    if (prev.source === 'gitlab' && prev.tags?.includes('MR') && prev.url) {
+      const m = prev.url.match(/gitlab\.gnome\.org\/GNOME\/([^/?#]+)\/-\/merge_requests\/(\d+)/i);
+      if (m) {
+        const key = `${m[1]}!${m[2]}`;
+        projectsSet.add(m[1]);
+        mrMap.set(key, {
+          ...prev,
+          url: `https://gitlab.gnome.org/GNOME/${m[1]}/-/merge_requests/${m[2]}`,
+          hasTitle: !prev.title.startsWith('Merge request '),
+        });
+      }
+    }
+  }
 
   for (const match of entryBlocks) {
     const block = match[1];
@@ -571,21 +606,21 @@ async function syncGnomeGitLab(gitlabUrl) {
           : action === 'closed'
           ? 'Closed'
           : 'Open';
-      // Prefer explicit opened/merged title over generic "commented on"
+      const cleanUrl = `https://gitlab.gnome.org/GNOME/${projectName}/-/merge_requests/${num.slice(1)}`;
       if (!existing || (mrTitle && !existing.hasTitle)) {
         mrMap.set(key, {
           id: `gnome-mr-${projectName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${num.slice(1)}`,
           org: 'GNOME',
           repo: `GNOME/${projectName}`,
           number: num,
-          title: mrTitle || `Merge request ${num} in GNOME/${projectName}`,
+          title: mrTitle || existing?.title || `Merge request ${num} in GNOME/${projectName}`,
           status: existing?.status === 'Merged' ? 'Merged' : status,
           date: existing && existing.date > updated ? existing.date : updated,
-          summary: `GNOME GitLab merge request (${action}, auto-synced from Atom feed).`,
-          url: href || `https://gitlab.gnome.org/GNOME/${projectName}`,
+          summary: `GNOME GitLab merge request (${action}, auto-synced).`,
+          url: cleanUrl,
           tags: ['GNOME', 'GitLab', 'MR'],
           source: 'gitlab',
-          hasTitle: Boolean(mrTitle),
+          hasTitle: Boolean(mrTitle || existing?.hasTitle),
         });
       }
       continue;
@@ -615,6 +650,57 @@ async function syncGnomeGitLab(gitlabUrl) {
           source: 'gitlab',
         });
       }
+    }
+  }
+
+  // Also discover older MRs from activity.json (goes further back than 20-item Atom feed)
+  const actHtml = String(activityJson?.html || '');
+  const actMatches = [...actHtml.matchAll(/datetime="(\d{4}-\d{2}-\d{2})[^"]*"[\s\S]{0,1200}?\/GNOME\/([^"#/\s]+)\/-\/merge_requests\/(\d+)/gi)];
+  for (const m of actMatches) {
+    const date = m[1];
+    const projectName = m[2];
+    const numDigits = m[3];
+    const key = `${projectName}!${numDigits}`;
+    projectsSet.add(projectName);
+    if (!mrMap.has(key)) {
+      mrMap.set(key, {
+        id: `gnome-mr-${projectName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${numDigits}`,
+        org: 'GNOME',
+        repo: `GNOME/${projectName}`,
+        number: `!${numDigits}`,
+        title: `Merge request !${numDigits} in GNOME/${projectName}`,
+        status: 'Open',
+        date,
+        summary: 'GNOME GitLab merge request (auto-synced).',
+        url: `https://gitlab.gnome.org/GNOME/${projectName}/-/merge_requests/${numDigits}`,
+        tags: ['GNOME', 'GitLab', 'MR'],
+        source: 'gitlab',
+        hasTitle: false,
+      });
+    }
+  }
+
+  // Fetch exact live state (Merged / Open / Closed) & title from each GNOME MR page
+  for (const [key, mr] of mrMap.entries()) {
+    try {
+      const meta = await fetchGnomeMrMeta(mr.url);
+      if (meta.status) {
+        mr.status = meta.status;
+        mr.summary =
+          meta.status === 'Merged'
+            ? 'Merged merge request on GNOME GitLab (auto-synced).'
+            : meta.status === 'Closed'
+            ? 'Closed merge request on GNOME GitLab (auto-synced).'
+            : 'Open merge request on GNOME GitLab (auto-synced).';
+      }
+      if (meta.title) {
+        mr.title = meta.title;
+        mr.hasTitle = true;
+      }
+      mr.url = meta.cleanUrl;
+      mrMap.set(key, mr);
+    } catch (err) {
+      console.warn(`[gnome] Could not refresh MR ${mr.repo} ${mr.number}: ${err.message}`);
     }
   }
 
@@ -735,14 +821,13 @@ async function main() {
   let gitlabOrgs = data.openSource.orgs.filter((o) => o.source === 'gitlab');
   let gitlabRecords = data.openSource.records.filter((r) => r.source === 'gitlab');
   try {
-    const gl = await syncGnomeGitLab(data.profile.socials.gitlab);
+    const gl = await syncGnomeGitLab(data.profile.socials.gitlab, gitlabRecords);
     if (gl.updated) {
       data.openSource.gnome = gl.stats;
       gitlabOrgs = [gl.org];
       const mergedMap = new Map(gitlabRecords.map((r) => [r.id, r]));
       for (const rec of gl.records) {
         const prev = mergedMap.get(rec.id);
-        // Keep better title or Merged status if we already captured it on an earlier run
         const betterTitle =
           prev &&
           !prev.title.startsWith('Merge request ') &&
@@ -750,13 +835,17 @@ async function main() {
           (rec.title.startsWith('Merge request ') || rec.title.startsWith('Issue discussion '))
             ? prev.title
             : rec.title;
-        const status = prev?.status === 'Merged' ? 'Merged' : rec.status;
+        // Prefer freshly verified live MR status (rec.status) unless it's an older cached merged record
+        const status = rec.status === 'Merged' || prev?.status === 'Merged' ? 'Merged' : rec.status;
         mergedMap.set(rec.id, { ...prev, ...rec, title: betterTitle, status });
       }
       gitlabRecords = Array.from(mergedMap.values());
+      const mergedMrs = gitlabRecords.filter((r) => r.tags?.includes('MR') && r.status === 'Merged').length;
+      const totalMrs = gitlabRecords.filter((r) => r.tags?.includes('MR')).length;
+      data.openSource.gnome.mergeRequestsCount = totalMrs;
       anySucceeded = true;
       summary.push(
-        `✓ GNOME GitLab: ${gl.stats.totalContributions} contributions (${gl.stats.activeDays} active days), ${gitlabRecords.filter((r) => r.tags?.includes('MR')).length} MRs, ${gitlabRecords.filter((r) => r.tags?.includes('Issue')).length} issues tracked`
+        `✓ GNOME GitLab: ${gl.stats.totalContributions} contributions (${gl.stats.activeDays} active days), ${totalMrs} MRs (${mergedMrs} merged), ${gitlabRecords.filter((r) => r.tags?.includes('Issue')).length} issues tracked`
       );
     }
   } catch (err) {

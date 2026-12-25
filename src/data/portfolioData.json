@@ -276,7 +276,7 @@
         "title": "I#395 - Prefix D-Bus and proxy errors with call context",
         "status": "Open",
         "date": "2026-12-22",
-        "summary": "GNOME GitLab merge request (opened, auto-synced from Atom feed).",
+        "summary": "Open merge request on GNOME GitLab (auto-synced).",
         "url": "https://gitlab.gnome.org/GNOME/evolution-data-server/-/merge_requests/327",
         "tags": [
           "GNOME",
@@ -306,11 +306,11 @@
         "org": "GNOME",
         "repo": "GNOME/gnome-calendar",
         "number": "!902",
-        "title": "Merge request !902 in GNOME/gnome-calendar",
+        "title": "source-discoverer: Prioritize WebDAV discovery over standalone file",
         "status": "Open",
         "date": "2026-12-21",
-        "summary": "GNOME GitLab merge request (commented on, auto-synced from Atom feed).",
-        "url": "https://gitlab.gnome.org/GNOME/gnome-calendar/-/merge_requests/902#note_2972692",
+        "summary": "Open merge request on GNOME GitLab (auto-synced).",
+        "url": "https://gitlab.gnome.org/GNOME/gnome-calendar/-/merge_requests/902",
         "tags": [
           "GNOME",
           "GitLab",
@@ -437,11 +437,11 @@
         "org": "GNOME",
         "repo": "GNOME/evolution-data-server",
         "number": "!306",
-        "title": "Merge request !306 in GNOME/evolution-data-server",
-        "status": "Open",
+        "title": "EReminderWatcher: Skip reminders for attendee's declined meeting",
+        "status": "Merged",
         "date": "2026-12-07",
-        "summary": "GNOME GitLab merge request (commented on, auto-synced from Atom feed).",
-        "url": "https://gitlab.gnome.org/GNOME/evolution-data-server/-/merge_requests/306#note_2960196",
+        "summary": "Merged merge request on GNOME GitLab (auto-synced).",
+        "url": "https://gitlab.gnome.org/GNOME/evolution-data-server/-/merge_requests/306",
         "tags": [
           "GNOME",
           "GitLab",
@@ -499,6 +499,23 @@
           "Issue"
         ],
         "source": "gitlab"
+      },
+      {
+        "id": "gnome-mr-gnome-calendar-895",
+        "org": "GNOME",
+        "repo": "GNOME/gnome-calendar",
+        "number": "!895",
+        "title": "Draft: window: Re-evaluate Today button when crossing midnight in week view",
+        "status": "Open",
+        "date": "2026-11-16",
+        "summary": "Open merge request on GNOME GitLab (auto-synced).",
+        "url": "https://gitlab.gnome.org/GNOME/gnome-calendar/-/merge_requests/895",
+        "tags": [
+          "GNOME",
+          "GitLab",
+          "MR"
+        ],
+        "source": "gitlab"
       }
     ],
     "gnome": {
@@ -506,7 +523,7 @@
       "profileUrl": "https://gitlab.gnome.org/utkarshk2k27",
       "totalContributions": 44,
       "activeDays": 17,
-      "mergeRequestsCount": 3,
+      "mergeRequestsCount": 4,
       "issuesCount": 5,
       "projects": [
         "evolution-data-server",
@@ -547,7 +564,7 @@
       "profileUrl": "https://leetcode.com/u/utkarsh_codex/",
       "rating": 0,
       "maxRating": 0,
-      "globalRank": "#4,222,571",
+      "globalRank": "#3,990,234",
       "solved": 28,
       "easy": 28,
       "easyTotal": 982,
@@ -668,5 +685,5 @@
       ]
     }
   ],
-  "lastSyncedAt": "2026-12-25T10:38:21.440Z"
+  "lastSyncedAt": "2026-12-25T13:25:48.021Z"
 }
