@@ -1,5 +1,7 @@
 # Utkarsh Kannaujiya — Developer Notebook & Portfolio
 
+🌐 **Live site:** https://utkarshportfolio-kohl.vercel.app/
+
 Personal portfolio styled like a warm graph-paper engineering notebook, built with **React**, **Vite**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
 
 ## Features
