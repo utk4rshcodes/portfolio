@@ -84,7 +84,6 @@ export function Contact() {
       return;
     }
 
-    // Without a form endpoint yet, open mailto pre-filled cleanly so real visitors can actually reach Utkarsh!
     const subject = encodeURIComponent(`Portfolio note from ${name.trim()}`);
     const body = encodeURIComponent(`${message.trim()}\n\n— ${name.trim()} (${email.trim()})`);
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
@@ -97,7 +96,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="mx-auto max-w-6xl border-t-2 border-dashed border-[#262421]/18 px-4 py-16 sm:px-6 lg:py-24"
+      className="mx-auto max-w-6xl border-t-2 border-dashed border-[var(--ink-border-faint)] px-4 py-16 sm:px-6 lg:py-24"
     >
       <motion.div
         initial={{ opacity: 0, y: 20, rotate: -0.4 }}
@@ -116,35 +115,35 @@ export function Contact() {
         />
 
         {/* Classic Airmail Postcard Frame */}
-        <div className="paper-card overflow-hidden rounded-xl bg-[#fffdf8]">
+        <div className="paper-card overflow-hidden rounded-xl">
           <div className="airmail-stripe w-full" aria-hidden="true" />
 
           <div className="relative p-6 sm:p-10">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div className="lg:col-span-6">
                 <div className="flex items-start justify-between gap-4">
-                  <span className="paper-banner inline-block rounded px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#262421]">
+                  <span className="paper-banner inline-block rounded px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider">
                     05 · Postcard
                   </span>
 
-                  {/* Postage stamp badge neatly tucked away from form inputs */}
+                  {/* Postage stamp badge */}
                   <div
-                    className="hidden flex-col items-center justify-center rounded border-2 border-dashed border-[#a63a2b]/65 bg-[#f8f4ea] px-3 py-1.5 text-center rotate-[6deg] sm:flex"
+                    className="hidden flex-col items-center justify-center rounded border-2 border-dashed border-[var(--terracotta)]/65 bg-[var(--paper-bg)] px-3 py-1.5 text-center rotate-[6deg] sm:flex"
                     aria-hidden="true"
                   >
                     <PaperPlaneMark className="h-5 w-5" />
-                    <span className="mt-0.5 font-mono text-[8px] font-bold uppercase tracking-widest text-[#a63a2b]">
+                    <span className="mt-0.5 font-mono text-[8px] font-bold uppercase tracking-widest text-[var(--terracotta)]">
                       Air Mail
                     </span>
-                    <span className="font-mono text-[7px] text-[#5a544b]">2026</span>
+                    <span className="font-mono text-[7px] text-[var(--ink-muted)]">2026</span>
                   </div>
                 </div>
-                <h2 className="mt-3 font-display text-3xl font-bold text-[#262421] sm:text-4xl">
+                <h2 className="mt-3 font-display text-3xl font-bold text-[var(--ink)] sm:text-4xl">
                   Let&apos;s build something together.
                 </h2>
-                <p className="mt-3 max-w-md text-sm leading-relaxed text-[#5a544b] sm:text-base">
-                  Open to internships, hackathons, open source collaborations, or chatting
-                  about competitive programming and engineering.
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+                  Open to internships, hackathons, open source collaborations, or chatting about
+                  competitive programming and engineering.
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -162,24 +161,24 @@ export function Contact() {
                   >
                     {copied ? (
                       <>
-                        <Check className="h-4 w-4 text-[#286449]" />
-                        <span className="text-[#286449]">Copied!</span>
+                        <Check className="h-4 w-4 text-[var(--sage-ink)]" />
+                        <span className="text-[var(--sage-ink)]">Copied!</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="h-4 w-4 text-[#5a544b]" />
+                        <Copy className="h-4 w-4 text-[var(--ink-muted)]" />
                         <span>Copy address</span>
                       </>
                     )}
                   </button>
                 </div>
 
-                <div className="mt-7 flex flex-wrap items-center gap-5 border-t border-dashed border-[#262421]/20 pt-5 font-mono text-xs text-[#262421]">
+                <div className="mt-7 flex flex-wrap items-center gap-5 border-t border-dashed border-[var(--ink-border-faint)] pt-5 font-mono text-xs text-[var(--ink)]">
                   <a
                     href={profile.socials.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-[#a63a2b] hover:underline"
+                    className="inline-flex items-center gap-1 hover:text-[var(--terracotta)] hover:underline"
                   >
                     <span>GitHub</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -188,7 +187,7 @@ export function Contact() {
                     href={profile.socials.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-[#a63a2b] hover:underline"
+                    className="inline-flex items-center gap-1 hover:text-[var(--terracotta)] hover:underline"
                   >
                     <span>LinkedIn</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -198,7 +197,7 @@ export function Contact() {
                       href={profile.socials.gitlab}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 hover:text-[#a63a2b] hover:underline"
+                      className="inline-flex items-center gap-1 hover:text-[var(--terracotta)] hover:underline"
                     >
                       <span>GitLab (GNOME)</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -209,7 +208,7 @@ export function Contact() {
                       href={profile.socials.x}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 hover:text-[#a63a2b] hover:underline"
+                      className="inline-flex items-center gap-1 hover:text-[var(--terracotta)] hover:underline"
                     >
                       <span>X</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -218,7 +217,7 @@ export function Contact() {
                 </div>
               </div>
 
-              <div className="lg:col-span-6 lg:border-l-2 lg:border-dashed lg:border-[#262421]/18 lg:pl-10">
+              <div className="lg:col-span-6 lg:border-l-2 lg:border-dashed lg:border-[var(--ink-border-faint)] lg:pl-10">
                 {submitted ? (
                   <motion.div
                     initial={{ scale: 0.92, opacity: 0, rotate: -1 }}
@@ -230,14 +229,14 @@ export function Contact() {
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       transition={{ type: 'spring', stiffness: 450, damping: 16, delay: 0.1 }}
-                      className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#262421] bg-[#fffdf8] text-[#286449]"
+                      className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[var(--ink)] bg-[var(--paper-card)] text-[var(--sage-ink)]"
                     >
                       <Check className="h-6 w-6" />
                     </motion.div>
-                    <h3 className="mt-4 font-display text-2xl font-bold text-[#262421]">
+                    <h3 className="mt-4 font-display text-2xl font-bold text-[var(--sticky-text)]">
                       {hasEndpoint ? 'Message delivered!' : 'Draft opened in email app!'}
                     </h3>
-                    <p className="mt-2 max-w-sm text-sm text-[#4e4941]">
+                    <p className="mt-2 max-w-sm text-sm text-[var(--sticky-sub)]">
                       {hasEndpoint
                         ? `Thanks for reaching out — I'll reply to you shortly from ${profile.email}.`
                         : `If your mail app didn't open automatically, email me directly at ${profile.email}.`}
@@ -253,13 +252,13 @@ export function Contact() {
                 ) : (
                   <form
                     onSubmit={handleSubmit}
-                    className="space-y-4 rounded-xl border border-[#262421]/35 bg-[#f1ebdc] p-5 sm:p-6"
+                    className="space-y-4 rounded-xl border border-[var(--ink-border-soft)] bg-[var(--paper-warm)] p-5 sm:p-6"
                   >
                     <div className="grid grid-cols-1 gap-3.5">
                       <div>
                         <label
                           htmlFor="contact-name"
-                          className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5a544b]"
+                          className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]"
                         >
                           From (Name)
                         </label>
@@ -271,13 +270,13 @@ export function Contact() {
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="Alex Rivera"
-                          className="w-full rounded-lg border border-[#262421]/45 bg-[#fffdf8] px-3 py-2 text-sm text-[#262421] placeholder-[#9c9486] focus:border-[#a63a2b] focus:outline-none"
+                          className="w-full rounded-lg border border-[var(--ink-border-soft)] bg-[var(--paper-card)] px-3 py-2 text-sm text-[var(--ink)] placeholder-[var(--ink-soft)] focus:border-[var(--terracotta)] focus:outline-none"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="contact-email"
-                          className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5a544b]"
+                          className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]"
                         >
                           Reply-To (Email)
                         </label>
@@ -289,7 +288,7 @@ export function Contact() {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="alex@example.com"
-                          className="w-full rounded-lg border border-[#262421]/45 bg-[#fffdf8] px-3 py-2 text-sm text-[#262421] placeholder-[#9c9486] focus:border-[#a63a2b] focus:outline-none"
+                          className="w-full rounded-lg border border-[var(--ink-border-soft)] bg-[var(--paper-card)] px-3 py-2 text-sm text-[var(--ink)] placeholder-[var(--ink-soft)] focus:border-[var(--terracotta)] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -297,7 +296,7 @@ export function Contact() {
                     <div>
                       <label
                         htmlFor="contact-message"
-                        className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5a544b]"
+                        className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]"
                       >
                         Message
                       </label>
@@ -309,18 +308,18 @@ export function Contact() {
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         placeholder="Write a quick note..."
-                        className="w-full resize-none rounded-lg border border-[#262421]/45 bg-[#fffdf8] px-3 py-2 text-sm text-[#262421] placeholder-[#9c9486] focus:border-[#a63a2b] focus:outline-none"
+                        className="w-full resize-none rounded-lg border border-[var(--ink-border-soft)] bg-[var(--paper-card)] px-3 py-2 text-sm text-[var(--ink)] placeholder-[var(--ink-soft)] focus:border-[var(--terracotta)] focus:outline-none"
                       />
                     </div>
 
                     {errorMsg && (
-                      <p className="rounded-lg border border-[#a63a2b] bg-[#f8e6e2] px-3 py-2 text-xs text-[#a63a2b]">
+                      <p className="rounded-lg border border-[var(--terracotta)] bg-[var(--badge-red-bg)] px-3 py-2 text-xs text-[var(--terracotta)]">
                         {errorMsg}
                       </p>
                     )}
 
                     <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                      <span className="font-mono text-[11px] text-[#5a544b]">
+                      <span className="font-mono text-[11px] text-[var(--ink-muted)]">
                         {hasEndpoint ? 'Direct inbox delivery' : 'Opens your email client'}
                       </span>
                       <button

@@ -3,19 +3,19 @@
     "name": "Utkarsh Kannaujiya",
     "shortName": "Utkarsh",
     "monogram": "UK",
-    "role": "1st-Year B.Tech Student & Open Source Contributor",
-    "heroTitleStart": "Learning, Building &",
-    "heroTitleHighlight": "Shipping in Public",
+    "role": "Open Source Contributor & Developer",
+    "heroTitleStart": "Hey, I'm",
+    "heroTitleHighlight": "Utkarsh Kannaujiya.",
     "heroTitleEnd": "",
     "bannerText": "B.Tech AI & Data Engg. @ IIIT Kota · Open Source & Web",
-    "bio": "First-year B.Tech student in Artificial Intelligence & Data Engineering at IIIT Kota — contributing upstream to GNOME, RISC-V & cloud-native projects, building on the web, and leveling up in CP & DSA.",
+    "bio": "I'm a first-year AI and Data Engineering student at IIIT Kota, a competitive programming enthusiast who builds web applications and contributes to open-source projects.",
     "calloutPrefix": "Less noise, ",
     "calloutStrike": "fake buzzwords",
     "calloutMiddle": " — real PRs, builds & ",
     "calloutHighlight": "steady progress.",
-    "stickyTitle": "1st-Year Dev Notebook",
-    "stickySubtitle": "GNOME · RISC-V · Web · CP",
-    "stickyBody": "Currently a 1st-year B.Tech student shipping upstream fixes, winning hackathons & learning fast.",
+    "stickyTitle": "Recent Milestones",
+    "stickySubtitle": "Pinned from 2026",
+    "stickyBody": "GNOME !306 merged · RISC-V #3054 merged · AegisGuard won Codec 2026 · Darbar Game live.",
     "location": "India",
     "timezone": "Asia/Kolkata",
     "email": "utkarshkannaujiya05@gmail.com",
@@ -57,17 +57,17 @@
   },
   "projects": [
     {
-      "id": "hackathon-winner",
+      "id": "aegisguard",
       "index": "01",
-      "title": "Codec 2026 Hackathon Project",
-      "tagline": "Winning team web project built at Codec 2026",
-      "description": "A team web application built at the Codec 2026 hackathon that went on to win. Explore the live deployment below.",
+      "title": "AegisGuard",
+      "tagline": "Prompt-Injection Firewall for AI Agents",
+      "description": "A prompt-injection firewall that inspects documents, emails, and external inputs for malicious instructions before they reach AI agents. Team project awarded Winner of Codec 2026.",
       "category": "Full-Stack",
       "year": "2026",
       "role": "Team Project · Winner",
       "tags": [
-        "Web Dev",
-        "Full-Stack",
+        "AI Security",
+        "Web App",
         "Codec 2026",
         "Winner"
       ],
@@ -76,13 +76,13 @@
       "repoUrl": "",
       "featured": true,
       "details": {
-        "overview": "Built with my team for the Codec 2026 hackathon and won. The source repository lives on a teammate's GitHub account, so the live deployment is linked directly here.",
-        "challenge": "Taking an idea from blank canvas to a working, demo-ready website inside a tight hackathon deadline.",
-        "solution": "Collaborated as a team to ship a clean, reliable end-to-end user flow ready for live judging.",
+        "overview": "AegisGuard is a prompt-injection firewall designed to identify malicious instructions hidden inside documents, emails and external inputs before they reach AI agents. Built as a team project and awarded as winner of Codec 2026.",
+        "challenge": "AI agents that read external documents, emails, or web content can be exposed to hidden prompt-injection instructions mixed inside untrusted data.",
+        "solution": "Places an inspection layer in front of the AI agent combining normalized preprocessing, categorized heuristic rules, an attack-vs-mention context analyzer, and a semantic ML classifier (v1.0.0) as observed in the live app.",
         "highlights": [
-          "Winner at the Codec 2026 hackathon.",
-          "Built and shipped as a team under tight hackathon deadlines.",
-          "Live deployment hosted on Render and linked directly."
+          "Awarded as winner of the Codec 2026 hackathon (team project).",
+          "Inspects untrusted external inputs before they reach the agent pipeline.",
+          "Live deployment includes Overview, Scanner, Protected Agent, Benchmark Lab, and Activity & Config views."
         ],
         "metrics": [
           {
@@ -97,7 +97,37 @@
             "label": "Build",
             "value": "Team"
           }
-        ]
+        ],
+        "architecture": [
+          {
+            "label": "External Input",
+            "caption": "Documents, emails & untrusted text"
+          },
+          {
+            "label": "AegisGuard Security Checks",
+            "caption": "Preprocess, heuristic rules, context & semantic classifier"
+          },
+          {
+            "label": "AI Agent",
+            "caption": "Hardened agent pipeline"
+          }
+        ],
+        "modules": [
+          {
+            "name": "Scanner",
+            "description": "Analyzes pasted documents, emails, or external inputs using normalized preprocessors, categorized heuristic rules, an attack-vs-mention context analyzer, and the semantic ML classifier (v1.0.0). Reports a relative heuristic risk index (non-calibrated)."
+          },
+          {
+            "name": "Protected Agent",
+            "description": "Provides a hardened agent pipeline sandbox for testing prompts behind security checks, with Gemini 1.5 Flash when configured and a local extractive (offline-safe) fallback mode."
+          },
+          {
+            "name": "Benchmark Lab",
+            "description": "Dedicated evaluation module inside the live web application for running and inspecting test scenarios alongside Activity & Config."
+          }
+        ],
+        "achievement": "Built as a team project and awarded as winner of Codec 2026. The source repository is hosted on a teammate's GitHub account, so the live Render deployment is linked directly.",
+        "stackNote": "Verified from the live application frontend: React, Vite, Tailwind CSS, plus Gemini 1.5 Flash agent mode with a local extractive (offline-safe) fallback."
       }
     },
     {
@@ -626,12 +656,12 @@
     },
     {
       "period": "2026",
-      "role": "Hackathon Winner",
+      "role": "Hackathon Winner — AegisGuard",
       "company": "Codec 2026",
       "location": "India",
-      "summary": "Built and pitched a winning team web project at the Codec 2026 hackathon.",
+      "summary": "Built AegisGuard, a prompt-injection firewall for AI agents, as a team project and awarded winner at Codec 2026.",
       "highlights": [
-        "Shipped a complete demoable web experience with my team under tight deadline pressure.",
+        "Team web application inspecting documents, emails, and external inputs before they reach AI agents.",
         "Live deployment: https://hackodec-bug2.onrender.com/"
       ]
     },

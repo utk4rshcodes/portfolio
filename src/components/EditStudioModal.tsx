@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Check,
@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
+import { useModalFocusTrap } from '../hooks/useModalFocusTrap';
 import type {
   CPLogEntry,
   CPPlatformId,
@@ -21,9 +22,9 @@ import type {
 type StudioTab = 'cp' | 'oss' | 'profile' | 'publish';
 
 const inputClass =
-  'w-full rounded-lg border border-[#2b2926]/45 bg-[#fdfbf5] px-3 py-2 text-xs text-[#2b2926] placeholder-[#9c9486] focus:border-[#9e3c2d] focus:outline-none';
+  'w-full rounded-lg border border-[var(--ink-border-soft)] bg-[var(--paper-card)] px-3 py-2 text-xs text-[var(--ink)] placeholder-[var(--ink-soft)] focus:border-[var(--terracotta)] focus:outline-none';
 const labelClass =
-  'mb-1 block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5c574f]';
+  'mb-1 block font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]';
 
 export function EditStudioModal() {
   const {
@@ -42,6 +43,8 @@ export function EditStudioModal() {
   const [importError, setImportError] = useState('');
   const [importSuccess, setImportSuccess] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const drawerRef = useRef<HTMLElement>(null);
+  useModalFocusTrap(studioOpen, drawerRef, closeStudio);
 
   // Add Org form state
   const [orgName, setOrgName] = useState('');
@@ -71,20 +74,6 @@ export function EditStudioModal() {
   const [logDate, setLogDate] = useState(new Date().toISOString().slice(0, 10));
   const [logNote, setLogNote] = useState('');
   const [logUrl, setLogUrl] = useState('');
-
-  useEffect(() => {
-    if (!studioOpen) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeStudio();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [studioOpen, closeStudio]);
 
   function handleAddOrg(e: FormEvent) {
     e.preventDefault();
@@ -232,35 +221,37 @@ export function EditStudioModal() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
           onClick={closeStudio}
-          className="fixed inset-0 z-50 flex justify-end bg-[#2b2926]/45 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex justify-end bg-[var(--paper-backdrop)] backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
           aria-label="Edit Notebook Studio"
         >
           <motion.aside
+            ref={drawerRef}
+            tabIndex={-1}
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-graph-paper flex h-full w-full max-w-2xl flex-col border-l-2 border-[#2b2926] shadow-2xl"
+            className="bg-graph-paper flex h-full w-full max-w-2xl flex-col border-l-2 border-[var(--ink-border-soft)] shadow-2xl focus:outline-none"
           >
             {/* Header */}
-            <div className="flex items-start justify-between border-b-2 border-[#2b2926] bg-[#f4efe2] px-5 py-4 sm:px-6">
+            <div className="flex items-start justify-between border-b-2 border-[var(--ink-border-soft)] bg-[var(--paper-warm)] px-5 py-4 sm:px-6">
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="font-display text-2xl font-bold text-[#2b2926]">
+                  <h2 className="font-display text-2xl font-bold text-[var(--ink)]">
                     Edit Notebook Studio
                   </h2>
                   {hasDraft && (
-                    <span className="rounded border border-[#9e3c2d] bg-[#f8e6e2] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#9e3c2d]">
+                    <span className="rounded border border-[var(--terracotta)] bg-[var(--badge-red-bg)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--terracotta)]">
                       Local Draft
                     </span>
                   )}
                 </div>
-                <p className="mt-1 text-xs text-[#5c574f]">
+                <p className="mt-1 text-xs text-[var(--ink-muted)]">
                   Changes preview live in <strong>your browser only</strong>. Export{' '}
-                  <code className="font-mono text-[#9e3c2d]">portfolioData.json</code> and commit
+                  <code className="font-mono text-[var(--terracotta)]">portfolioData.json</code> and commit
                   to GitHub to update the public site.
                 </p>
               </div>
@@ -275,7 +266,7 @@ export function EditStudioModal() {
             </div>
 
             {/* Tabs */}
-            <div className="flex border-b border-[#2b2926]/30 bg-[#ebe5d5] px-4 pt-2 sm:px-6">
+            <div className="flex border-b border-[var(--ink-border-soft)] bg-[var(--paper-track)] px-4 pt-2 sm:px-6">
               {(
                 [
                   { id: 'cp', label: 'CP Stats & Logs' },
@@ -292,8 +283,8 @@ export function EditStudioModal() {
                     onClick={() => setTab(item.id)}
                     className={`cursor-pointer rounded-t-lg border-x border-t px-3 py-2 text-xs font-semibold transition-colors sm:px-4 ${
                       active
-                        ? 'border-[#2b2926] bg-[#f3e29f] text-[#2b2926] -mb-[1px]'
-                        : 'border-transparent text-[#5c574f] hover:text-[#2b2926]'
+                        ? 'paper-tab-active -mb-[1px]'
+                        : 'border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]'
                     }`}
                   >
                     {item.label}
@@ -309,7 +300,7 @@ export function EditStudioModal() {
                 <div className="space-y-6">
                   {/* LeetCode */}
                   <div className="paper-card rounded-xl p-4">
-                    <h3 className="font-display text-lg font-bold text-[#92400e]">LeetCode</h3>
+                    <h3 className="font-display text-lg font-bold text-[var(--amber-ink)]">LeetCode</h3>
                     <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
                       <div>
                         <label className={labelClass}>Handle</label>
@@ -439,7 +430,7 @@ export function EditStudioModal() {
 
                   {/* Codeforces */}
                   <div className="paper-card rounded-xl p-4">
-                    <h3 className="font-display text-lg font-bold text-[#2e4a62]">Codeforces</h3>
+                    <h3 className="font-display text-lg font-bold text-[var(--slate-ink)]">Codeforces</h3>
                     <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
                       <div>
                         <label className={labelClass}>Handle</label>
@@ -562,7 +553,7 @@ export function EditStudioModal() {
 
                   {/* CodeChef */}
                   <div className="paper-card rounded-xl p-4">
-                    <h3 className="font-display text-lg font-bold text-[#9e3c2d]">CodeChef</h3>
+                    <h3 className="font-display text-lg font-bold text-[var(--terracotta)]">CodeChef</h3>
                     <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
                       <div>
                         <label className={labelClass}>Handle</label>
@@ -687,7 +678,7 @@ export function EditStudioModal() {
 
                   {/* Add CP Log */}
                   <form onSubmit={handleAddCPLog} className="paper-card rounded-xl p-4 space-y-3">
-                    <h3 className="font-display text-lg font-bold text-[#2b2926]">
+                    <h3 className="font-display text-lg font-bold text-[var(--ink)]">
                       Add Contest / Problem Log
                     </h3>
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -782,10 +773,10 @@ export function EditStudioModal() {
                       <span>Add Log Entry</span>
                     </button>
 
-                    <div className="divide-y divide-dashed divide-[#2b2926]/20 border-t border-[#2b2926]/20 pt-2">
+                    <div className="divide-y divide-dashed divide-[var(--ink-border-faint)] border-t border-[var(--ink-border-faint)] pt-2">
                       {data.cp.logs.map((entry) => (
                         <div key={entry.id} className="flex items-center justify-between py-2 text-xs">
-                          <span className="truncate pr-3 text-[#2b2926]">
+                          <span className="truncate pr-3 text-[var(--ink)]">
                             <strong className="uppercase">{entry.platform}</strong> · {entry.title}
                           </span>
                           <button
@@ -799,7 +790,7 @@ export function EditStudioModal() {
                                 },
                               }))
                             }
-                            className="cursor-pointer text-[#9e3c2d] hover:opacity-70"
+                            className="cursor-pointer text-[var(--terracotta)] hover:opacity-70"
                             aria-label={`Delete ${entry.title}`}
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -815,7 +806,7 @@ export function EditStudioModal() {
               {tab === 'oss' && (
                 <div className="space-y-6">
                   <form onSubmit={handleAddOrg} className="paper-card rounded-xl p-4 space-y-3">
-                    <h3 className="font-display text-lg font-bold text-[#2b2926]">
+                    <h3 className="font-display text-lg font-bold text-[var(--ink)]">
                       Add Organisation
                     </h3>
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -883,7 +874,7 @@ export function EditStudioModal() {
                       <span>Add Organisation</span>
                     </button>
 
-                    <div className="divide-y divide-dashed divide-[#2b2926]/20 border-t border-[#2b2926]/20 pt-2">
+                    <div className="divide-y divide-dashed divide-[var(--ink-border-faint)] border-t border-[var(--ink-border-faint)] pt-2">
                       {data.openSource.orgs.map((org) => (
                         <div key={org.id} className="flex items-center justify-between py-2 text-xs">
                           <span>
@@ -900,7 +891,7 @@ export function EditStudioModal() {
                                 },
                               }))
                             }
-                            className="cursor-pointer text-[#9e3c2d] hover:opacity-70"
+                            className="cursor-pointer text-[var(--terracotta)] hover:opacity-70"
                             aria-label={`Delete ${org.name}`}
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -911,7 +902,7 @@ export function EditStudioModal() {
                   </form>
 
                   <form onSubmit={handleAddRecord} className="paper-card rounded-xl p-4 space-y-3">
-                    <h3 className="font-display text-lg font-bold text-[#2b2926]">
+                    <h3 className="font-display text-lg font-bold text-[var(--ink)]">
                       Add PR / Issue / Record
                     </h3>
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -1017,7 +1008,7 @@ export function EditStudioModal() {
                       <span>Add Record</span>
                     </button>
 
-                    <div className="divide-y divide-dashed divide-[#2b2926]/20 border-t border-[#2b2926]/20 pt-2">
+                    <div className="divide-y divide-dashed divide-[var(--ink-border-faint)] border-t border-[var(--ink-border-faint)] pt-2">
                       {data.openSource.records.map((rec) => (
                         <div key={rec.id} className="flex items-center justify-between py-2 text-xs">
                           <span className="truncate pr-3">
@@ -1034,7 +1025,7 @@ export function EditStudioModal() {
                                 },
                               }))
                             }
-                            className="cursor-pointer text-[#9e3c2d] hover:opacity-70"
+                            className="cursor-pointer text-[var(--terracotta)] hover:opacity-70"
                             aria-label={`Delete ${rec.title}`}
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -1049,7 +1040,7 @@ export function EditStudioModal() {
               {/* Profile Tab */}
               {tab === 'profile' && (
                 <div className="paper-card space-y-4 rounded-xl p-5">
-                  <h3 className="font-display text-lg font-bold text-[#2b2926]">Basic Details</h3>
+                  <h3 className="font-display text-lg font-bold text-[var(--ink)]">Basic Details</h3>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
                       <label className={labelClass}>Your Name</label>
@@ -1188,17 +1179,17 @@ export function EditStudioModal() {
               {tab === 'publish' && (
                 <div className="space-y-5">
                   <div className="sticky-note rounded-lg p-5">
-                    <h3 className="font-display text-xl font-bold text-[#2b2926]">
+                    <h3 className="font-display text-xl font-bold text-[var(--ink)]">
                       How to publish updates after deploying
                     </h3>
-                    <ol className="mt-2.5 list-decimal space-y-1.5 pl-5 text-sm text-[#2b2926]">
+                    <ol className="mt-2.5 list-decimal space-y-1.5 pl-5 text-sm text-[var(--ink)]">
                       <li>Update your stats, orgs, PRs, or bio using the tabs here (previewed live).</li>
                       <li>
                         Click <strong>Download portfolioData.json</strong> or{' '}
                         <strong>Copy JSON</strong> below.
                       </li>
                       <li>
-                        Replace <code className="rounded bg-[#fdfbf5]/80 px-1 font-mono text-xs">src/data/portfolioData.json</code>{' '}
+                        Replace <code className="rounded bg-[var(--paper-card)]/80 px-1 font-mono text-xs">src/data/portfolioData.json</code>{' '}
                         in your GitHub repo (even right in the browser!) and commit. Vercel / Netlify
                         auto-rebuilds in ~30 seconds.
                       </li>
@@ -1222,8 +1213,8 @@ export function EditStudioModal() {
                     >
                       {copiedJson ? (
                         <>
-                          <Check className="h-3.5 w-3.5 text-[#2d6a4f]" />
-                          <span className="text-[#2d6a4f]">Copied!</span>
+                          <Check className="h-3.5 w-3.5 text-[var(--sage-ink)]" />
+                          <span className="text-[var(--sage-ink)]">Copied!</span>
                         </>
                       ) : (
                         <>
@@ -1253,7 +1244,7 @@ export function EditStudioModal() {
                       <button
                         type="button"
                         onClick={resetDraft}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#9e3c2d]/50 bg-[#f8e6e2] px-3 py-2 text-xs font-semibold text-[#9e3c2d] hover:bg-[#f3d4cd]"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--terracotta)]/50 bg-[var(--badge-red-bg)] px-3 py-2 text-xs font-semibold text-[var(--terracotta)] hover:bg-[var(--terracotta-btn-hover)]"
                       >
                         <RotateCcw className="h-3.5 w-3.5" />
                         <span>Reset Draft</span>
@@ -1262,21 +1253,21 @@ export function EditStudioModal() {
                   </div>
 
                   {importError && (
-                    <p className="rounded-lg border border-[#9e3c2d] bg-[#f8e6e2] px-3 py-2 text-xs text-[#9e3c2d]">
+                    <p className="rounded-lg border border-[var(--terracotta)] bg-[var(--badge-red-bg)] px-3 py-2 text-xs text-[var(--terracotta)]">
                       {importError}
                     </p>
                   )}
                   {importSuccess && (
-                    <p className="rounded-lg border border-[#2d6a4f] bg-[#e3efe8] px-3 py-2 text-xs text-[#2d6a4f]">
+                    <p className="rounded-lg border border-[var(--sage-ink)] bg-[var(--badge-green-bg)] px-3 py-2 text-xs text-[var(--sage-ink)]">
                       Imported JSON successfully — preview updated!
                     </p>
                   )}
 
-                  <div className="paper-card overflow-hidden rounded-xl bg-[#f4efe2]">
-                    <div className="border-b border-[#2b2926]/20 px-4 py-2 font-mono text-[11px] font-semibold text-[#5c574f]">
+                  <div className="paper-card overflow-hidden rounded-xl bg-[var(--paper-warm)]">
+                    <div className="border-b border-[var(--ink-border-faint)] px-4 py-2 font-mono text-[11px] font-semibold text-[var(--ink-muted)]">
                       src/data/portfolioData.json (preview)
                     </div>
-                    <pre className="max-h-64 overflow-auto p-4 font-mono text-[11px] leading-relaxed text-[#2b2926]">
+                    <pre className="max-h-64 overflow-auto p-4 font-mono text-[11px] leading-relaxed text-[var(--ink)]">
                       {getSerializedJson()}
                     </pre>
                   </div>

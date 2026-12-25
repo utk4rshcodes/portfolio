@@ -37,6 +37,11 @@ export interface ProfileData {
   goals?: string[];
 }
 
+export interface ProjectModule {
+  name: string;
+  description: string;
+}
+
 export interface ProjectItem {
   id: string;
   index: string;
@@ -57,6 +62,10 @@ export interface ProjectItem {
     solution: string;
     highlights: string[];
     metrics: { label: string; value: string }[];
+    modules?: ProjectModule[];
+    architecture?: { label: string; caption: string }[];
+    achievement?: string;
+    stackNote?: string;
   };
 }
 

@@ -9,7 +9,7 @@ import {
 import defaultData from '../data/portfolioData.json';
 import type { PortfolioData } from '../data/types';
 
-const STORAGE_KEY = 'portfolio_notebook_draft_v9';
+const STORAGE_KEY = 'portfolio_notebook_draft_v10';
 const EDIT_MODE_KEY = 'portfolio_owner_edit_mode';
 
 interface PortfolioContextValue {

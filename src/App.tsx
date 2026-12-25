@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import { About } from './components/About';
 import { CompetitiveProgramming } from './components/CompetitiveProgramming';
 import { Contact } from './components/Contact';
@@ -12,48 +13,50 @@ import { Projects } from './components/Projects';
 
 export default function App() {
   return (
-    <div className="bg-graph-paper relative min-h-screen text-[#262421]">
-      {/* Faint organic paper texture */}
-      <div
-        className="bg-paper-grain pointer-events-none fixed inset-0 -z-10 opacity-[0.16]"
-        aria-hidden="true"
-      />
+    <MotionConfig reducedMotion="user">
+      <div className="bg-graph-paper relative min-h-screen text-[var(--ink)]">
+        {/* Faint organic paper texture */}
+        <div
+          className="bg-paper-grain pointer-events-none fixed inset-0 -z-10"
+          aria-hidden="true"
+        />
 
-      {/* Authentic notebook left red margin line + binder hole punches (desktop xl+) */}
-      <div
-        className="pointer-events-none fixed inset-y-0 left-0 z-10 hidden w-16 flex-col items-center justify-around border-r border-[#a63a2b]/18 xl:flex"
-        aria-hidden="true"
-      >
-        <div className="notebook-hole" />
-        <div className="notebook-hole" />
-        <div className="notebook-hole" />
-        <div className="notebook-hole" />
+        {/* Authentic notebook left red margin line + binder hole punches (desktop xl+) */}
+        <div
+          className="pointer-events-none fixed inset-y-0 left-0 z-10 hidden w-16 flex-col items-center justify-around border-r border-[var(--margin-line)] xl:flex"
+          aria-hidden="true"
+        >
+          <div className="notebook-hole" />
+          <div className="notebook-hole" />
+          <div className="notebook-hole" />
+          <div className="notebook-hole" />
+        </div>
+
+        {/* Subtle desk coffee-ring watermark tucked on the right edge */}
+        <div
+          className="pointer-events-none fixed -right-24 top-[48%] -z-10 hidden lg:block"
+          aria-hidden="true"
+        >
+          <CoffeeRingWatermark className="h-72 w-72" />
+        </div>
+
+        {/* Right-margin paper-plane scroll progress track */}
+        <FlightProgressTrack />
+
+        <Navbar />
+
+        <main>
+          <Hero />
+          <Projects />
+          <OpenSource />
+          <CompetitiveProgramming />
+          <About />
+          <Contact />
+        </main>
+
+        <Footer />
+        <EditStudioModal />
       </div>
-
-      {/* Subtle desk coffee-ring watermark tucked on the right edge */}
-      <div
-        className="pointer-events-none fixed -right-24 top-[48%] -z-10 hidden lg:block"
-        aria-hidden="true"
-      >
-        <CoffeeRingWatermark className="h-72 w-72" />
-      </div>
-
-      {/* Right-margin paper-plane scroll progress track */}
-      <FlightProgressTrack />
-
-      <Navbar />
-
-      <main>
-        <Hero />
-        <Projects />
-        <OpenSource />
-        <CompetitiveProgramming />
-        <About />
-        <Contact />
-      </main>
-
-      <Footer />
-      <EditStudioModal />
-    </div>
+    </MotionConfig>
   );
 }
