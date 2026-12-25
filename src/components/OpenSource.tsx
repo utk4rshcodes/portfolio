@@ -14,7 +14,7 @@ import {
 import { usePortfolio } from '../context/PortfolioContext';
 import type { OpenSourceRecord, OpenSourceStatus } from '../data/types';
 import { PushPinSvg } from './Doodles';
-import { CountUpNumber, HighlighterSweep } from './MotionPrimitives';
+import { CountUpNumber, HighlighterSweep, PencilCircle } from './MotionPrimitives';
 
 type FilterStatus = 'All' | OpenSourceStatus;
 
@@ -257,7 +257,13 @@ export function OpenSource() {
               {item.label}
             </div>
             <div className={`mt-1 font-display text-3xl font-bold ${item.accent}`}>
-              <CountUpNumber value={item.value} />
+              {item.label === 'Merged PRs' ? (
+                <PencilCircle color="#286449" delay={0.3}>
+                  <CountUpNumber value={item.value} />
+                </PencilCircle>
+              ) : (
+                <CountUpNumber value={item.value} />
+              )}
             </div>
           </motion.div>
         ))}
@@ -303,7 +309,9 @@ export function OpenSource() {
                   Contributions
                 </div>
                 <div className="mt-0.5 font-display text-2xl font-bold text-[#2a4861]">
-                  <CountUpNumber value={openSource.gnome.totalContributions} />
+                  <PencilCircle color="#2a4861" delay={0.38}>
+                    <CountUpNumber value={openSource.gnome.totalContributions} />
+                  </PencilCircle>
                 </div>
               </div>
               <div className="rounded-lg border border-[#262421]/25 bg-[#f1ebdc] p-3">
@@ -379,12 +387,12 @@ export function OpenSource() {
             return (
               <motion.div
                 key={org.id}
-                initial={{ opacity: 0, y: 18, rotate: idx === 1 ? 0.6 : -0.6 }}
-                whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+                initial={{ opacity: 0, y: 20, rotate: idx % 2 === 0 ? -1.4 : 1.4 }}
+                whileInView={{ opacity: 1, y: 0, rotate: idx % 2 === 0 ? -0.7 : 0.7 }}
                 viewport={{ once: true, amount: 'some' }}
-                whileHover={{ y: -4, rotate: idx % 2 === 0 ? -0.5 : 0.5 }}
-                transition={{ duration: 0.35, delay: idx * 0.06 }}
-                className="relative pt-2"
+                whileHover={{ y: -6, rotate: 0, scale: 1.015 }}
+                transition={{ type: 'spring', stiffness: 280, damping: 22, delay: idx * 0.04 }}
+                className="paper-peel relative pt-2"
               >
                 <div className="pointer-events-none absolute -top-2 left-1/2 z-10 -translate-x-1/2">
                   <PushPinSvg color={pinColor} className="h-7 w-7" />
@@ -531,7 +539,7 @@ export function OpenSource() {
         </div>
       </div>
 
-      {/* Dedicated full-page Open Source Archive section with top-right X button */}
+      {/* Dedicated full-page Open Source Archive section — hinged notebook page-turn */}
       <AnimatePresence>
         {showAllOpen && (
           <motion.div
@@ -539,11 +547,19 @@ export function OpenSource() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="bg-graph-paper fixed inset-0 z-50 flex flex-col overflow-hidden"
+            className="fixed inset-0 z-50 bg-[#262421]/35 backdrop-blur-[2px] [perspective:1800px]"
             role="dialog"
             aria-modal="true"
             aria-label="All Open Source PRs and Records"
           >
+            <motion.div
+              initial={{ opacity: 0, rotateY: -18, x: -28 }}
+              animate={{ opacity: 1, rotateY: 0, x: 0 }}
+              exit={{ opacity: 0, rotateY: 14, x: 32 }}
+              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transformOrigin: 'left center' }}
+              className="bg-graph-paper notebook-page-turn flex h-full w-full flex-col overflow-hidden"
+            >
             {/* Sticky Archive Header with Cross Button on top right */}
             <div className="border-b-2 border-[#262421] bg-[#f8f4ea]/95 backdrop-blur-md shadow-[0_3px_0_rgba(38,36,33,0.08)]">
               <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
@@ -659,6 +675,7 @@ export function OpenSource() {
                 </div>
               </div>
             </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

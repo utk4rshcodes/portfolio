@@ -735,7 +735,7 @@ export function CompetitiveProgramming() {
         </div>
       </div>
 
-      {/* Dedicated full-page Contest & Upsolve Archive with top-right X button */}
+      {/* Dedicated full-page Contest & Upsolve Archive — hinged notebook page-turn */}
       <AnimatePresence>
         {showAllOpen && (
           <motion.div
@@ -743,11 +743,19 @@ export function CompetitiveProgramming() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="bg-graph-paper fixed inset-0 z-50 flex flex-col overflow-hidden"
+            className="fixed inset-0 z-50 bg-[#262421]/35 backdrop-blur-[2px] [perspective:1800px]"
             role="dialog"
             aria-modal="true"
             aria-label="All Contests and Upsolve Logs"
           >
+            <motion.div
+              initial={{ opacity: 0, rotateY: -18, x: -28 }}
+              animate={{ opacity: 1, rotateY: 0, x: 0 }}
+              exit={{ opacity: 0, rotateY: 14, x: 32 }}
+              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transformOrigin: 'left center' }}
+              className="bg-graph-paper notebook-page-turn flex h-full w-full flex-col overflow-hidden"
+            >
             <div className="border-b-2 border-[#262421] bg-[#f8f4ea]/95 backdrop-blur-md shadow-[0_3px_0_rgba(38,36,33,0.08)]">
               <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
                 <div className="min-w-0">
@@ -862,6 +870,7 @@ export function CompetitiveProgramming() {
                 </div>
               </div>
             </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

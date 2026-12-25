@@ -4,7 +4,7 @@ import { ArrowUpRight, Github, Sparkles } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import type { ProjectCategory, ProjectItem } from '../data/types';
 import { BinderClipSvg } from './Doodles';
-import { HighlighterSweep } from './MotionPrimitives';
+import { HighlighterSweep, PencilCircle } from './MotionPrimitives';
 import { ProjectModal } from './ProjectModal';
 import { ProjectVisual } from './ProjectVisual';
 
@@ -96,13 +96,13 @@ export function Projects() {
               <motion.article
                 layout
                 key={project.id}
-                initial={{ opacity: 0, y: 20, rotate: idx % 2 === 0 ? -0.6 : 0.6 }}
-                whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+                initial={{ opacity: 0, y: 22, rotate: idx % 2 === 0 ? -1.8 : 1.8 }}
+                whileInView={{ opacity: 1, y: 0, rotate: idx % 2 === 0 ? -0.9 : 0.9 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 viewport={{ once: true, amount: 'some' }}
-                whileHover={{ y: -4, rotate: idx % 2 === 0 ? -0.35 : 0.35 }}
-                transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className={`group relative ${
+                whileHover={{ y: -7, rotate: 0, scale: 1.01 }}
+                transition={{ type: 'spring', stiffness: 280, damping: 22, delay: idx * 0.04 }}
+                className={`group paper-peel relative ${
                   isHeroFeature ? 'md:col-span-2 lg:col-span-3' : ''
                 }`}
               >
@@ -152,6 +152,13 @@ export function Projects() {
                           #{project.index}
                         </span>
                         <span>{project.category}</span>
+                        {project.tags.includes('Winner') && (
+                          <PencilCircle color="#a63a2b" delay={0.35}>
+                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#a63a2b]">
+                              Winner
+                            </span>
+                          </PencilCircle>
+                        )}
                         {isHeroFeature && (
                           <span className="inline-flex items-center gap-1 rounded border border-[#a63a2b]/45 bg-[#f8e6e2] px-2 py-0.5 text-[10px] font-semibold text-[#a63a2b]">
                             <Sparkles className="h-3 w-3" />

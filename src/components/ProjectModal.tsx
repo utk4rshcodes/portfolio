@@ -34,18 +34,19 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#2b2926]/45 p-4 backdrop-blur-[2px] sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#2b2926]/45 p-4 backdrop-blur-[2px] [perspective:1600px] sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
         >
           <motion.div
-            initial={{ opacity: 0, y: 16, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.97 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, rotateY: -22, x: -34, scale: 0.96 }}
+            animate={{ opacity: 1, rotateY: 0, x: 0, scale: 1 }}
+            exit={{ opacity: 0, rotateY: 14, x: 26, scale: 0.96 }}
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformOrigin: 'left center' }}
             onClick={(e) => e.stopPropagation()}
-            className="paper-card bg-graph-paper relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-xl p-6 sm:p-8"
+            className="paper-card notebook-page-turn bg-graph-paper relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-xl p-6 sm:p-8"
           >
             <button
               type="button"

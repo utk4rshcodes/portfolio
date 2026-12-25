@@ -109,6 +109,50 @@
     0 18px 34px -16px rgba(38, 36, 33, 0.28);
 }
 
+/* Peeling Polaroid / sticky-note corner lift effect */
+.paper-peel {
+  position: relative;
+  transform-origin: center top;
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.paper-peel::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  bottom: 7px;
+  width: 44%;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(38, 36, 33, 0.24) 0%, transparent 72%);
+  transform: rotate(3deg);
+  opacity: 0.45;
+  z-index: -1;
+  pointer-events: none;
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms ease,
+    bottom 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.paper-peel:hover::after {
+  bottom: 2px;
+  opacity: 0.78;
+  transform: rotate(6deg) scaleX(1.06);
+}
+
+/* Notebook spine shading for hinged page-turn overlays */
+.notebook-page-turn {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  box-shadow:
+    -10px 0 28px -12px rgba(38, 36, 33, 0.22),
+    4px 6px 0px var(--ink),
+    0 24px 48px -20px rgba(38, 36, 33, 0.32);
+}
+
 .paper-card-warm {
   background-color: var(--paper-warm);
   border: 1.5px solid var(--ink);

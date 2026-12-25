@@ -40,17 +40,44 @@ export function Contact() {
             'Content-Type': 'application/json',
             Accept: 'application/json',
           },
-          body: JSON.stringify({ name: name.trim(), email: email.trim(), message: message.trim() }),
+          body: JSON.stringify({
+            name: name.trim(),
+            email: email.trim(),
+            message: message.trim(),
+            _subject: `Portfolio postcard from ${name.trim()}`,
+            _template: 'table',
+            _url: window.location.href,
+          }),
         });
-        if (!res.ok) {
-          throw new Error('Could not send message right now.');
+        const payload = await res.json().catch(() => null);
+        const failed =
+          !res.ok || (payload && (payload.success === false || payload.success === 'false'));
+        if (failed) {
+          const msg = String(payload?.message || '');
+          if (/activat/i.test(msg)) {
+            setErrorMsg(
+              `One-time step: FormSubmit sent an activation link to ${profile.email}. Open your inbox (or spam), click "Activate Form", then hit Stamp & Send again.`
+            );
+          } else {
+            setErrorMsg(
+              msg
+                ? `${msg} — or email ${profile.email} directly.`
+                : `Could not send right now — please email ${profile.email} directly.`
+            );
+          }
+          return;
         }
         setSubmitted(true);
         setName('');
         setEmail('');
         setMessage('');
-      } catch {
-        setErrorMsg(`Sending failed — please email ${profile.email} directly.`);
+      } catch (err) {
+        const msg = err instanceof Error && err.message ? err.message : '';
+        setErrorMsg(
+          msg
+            ? `Sending failed (${msg}) — please email ${profile.email} directly.`
+            : `Sending failed — please email ${profile.email} directly.`
+        );
       } finally {
         setSending(false);
       }
@@ -93,23 +120,25 @@ export function Contact() {
           <div className="airmail-stripe w-full" aria-hidden="true" />
 
           <div className="relative p-6 sm:p-10">
-            {/* Postage stamp badge */}
-            <div
-              className="pointer-events-none absolute top-6 right-6 hidden flex-col items-center justify-center rounded border-2 border-dashed border-[#a63a2b]/65 bg-[#f8f4ea] px-3 py-2 text-center rotate-[6deg] md:flex"
-              aria-hidden="true"
-            >
-              <PaperPlaneMark className="h-6 w-6" />
-              <span className="mt-0.5 font-mono text-[8px] font-bold uppercase tracking-widest text-[#a63a2b]">
-                Air Mail
-              </span>
-              <span className="font-mono text-[7px] text-[#5a544b]">2026</span>
-            </div>
-
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div className="lg:col-span-6">
-                <span className="paper-banner inline-block rounded px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#262421]">
-                  05 · Postcard
-                </span>
+                <div className="flex items-start justify-between gap-4">
+                  <span className="paper-banner inline-block rounded px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#262421]">
+                    05 · Postcard
+                  </span>
+
+                  {/* Postage stamp badge neatly tucked away from form inputs */}
+                  <div
+                    className="hidden flex-col items-center justify-center rounded border-2 border-dashed border-[#a63a2b]/65 bg-[#f8f4ea] px-3 py-1.5 text-center rotate-[6deg] sm:flex"
+                    aria-hidden="true"
+                  >
+                    <PaperPlaneMark className="h-5 w-5" />
+                    <span className="mt-0.5 font-mono text-[8px] font-bold uppercase tracking-widest text-[#a63a2b]">
+                      Air Mail
+                    </span>
+                    <span className="font-mono text-[7px] text-[#5a544b]">2026</span>
+                  </div>
+                </div>
                 <h2 className="mt-3 font-display text-3xl font-bold text-[#262421] sm:text-4xl">
                   Let&apos;s build something together.
                 </h2>
@@ -226,7 +255,7 @@ export function Contact() {
                     onSubmit={handleSubmit}
                     className="space-y-4 rounded-xl border border-[#262421]/35 bg-[#f1ebdc] p-5 sm:p-6"
                   >
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-3.5">
                       <div>
                         <label
                           htmlFor="contact-name"
@@ -236,6 +265,7 @@ export function Contact() {
                         </label>
                         <input
                           id="contact-name"
+                          name="name"
                           type="text"
                           required
                           value={name}
@@ -253,6 +283,7 @@ export function Contact() {
                         </label>
                         <input
                           id="contact-email"
+                          name="email"
                           type="email"
                           required
                           value={email}
@@ -272,6 +303,7 @@ export function Contact() {
                       </label>
                       <textarea
                         id="contact-message"
+                        name="message"
                         rows={4}
                         required
                         value={message}

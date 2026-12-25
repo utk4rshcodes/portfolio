@@ -32,6 +32,43 @@ export function PaperReveal({
   );
 }
 
+/** Subtle self-drawing hand-sketched pencil ellipse around key stats/badges */
+export function PencilCircle({
+  children,
+  color = '#a63a2b',
+  delay = 0.28,
+  className = '',
+}: {
+  children: ReactNode;
+  color?: string;
+  delay?: number;
+  className?: string;
+}) {
+  return (
+    <span className={`relative inline-flex items-center justify-center px-2.5 py-0.5 ${className}`}>
+      <svg
+        viewBox="0 0 100 44"
+        fill="none"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute -inset-x-1 -inset-y-1 h-[calc(100%+8px)] w-[calc(100%+8px)] overflow-visible"
+        aria-hidden="true"
+      >
+        <motion.path
+          d="M52 3C22 1 4 10 4 23C4 35 24 41 53 40C82 39 97 31 96 20C95 9 76 3 44 6"
+          stroke={color}
+          strokeWidth="2.1"
+          strokeLinecap="round"
+          initial={{ pathLength: 0, opacity: 0.2 }}
+          whileInView={{ pathLength: 1, opacity: 0.85 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.85, delay, ease: [0.22, 1, 0.36, 1] }}
+        />
+      </svg>
+      <span className="relative z-10">{children}</span>
+    </span>
+  );
+}
+
 /** Animated highlighter marker swipe behind inline text */
 export function HighlighterSweep({
   children,
