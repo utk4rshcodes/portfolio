@@ -1,0 +1,314 @@
+import { useState, type FormEvent } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, Check, Copy, Mail, Send } from 'lucide-react';
+import { usePortfolio } from '../context/PortfolioContext';
+import { PaperPlaneMark } from './Doodles';
+
+export function Contact() {
+  const { data } = usePortfolio();
+  const { profile } = data;
+  const [copied, setCopied] = useState(false);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+  const hasEndpoint = Boolean(profile.contactEndpoint && profile.contactEndpoint.trim());
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // clipboard blocked
+    }
+  }
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!name.trim() || !email.trim() || !message.trim()) return;
+    setErrorMsg('');
+
+    if (hasEndpoint && profile.contactEndpoint) {
+      setSending(true);
+      try {
+        const res = await fetch(profile.contactEndpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({ name: name.trim(), email: email.trim(), message: message.trim() }),
+        });
+        if (!res.ok) {
+          throw new Error('Could not send message right now.');
+        }
+        setSubmitted(true);
+        setName('');
+        setEmail('');
+        setMessage('');
+      } catch {
+        setErrorMsg(`Sending failed — please email ${profile.email} directly.`);
+      } finally {
+        setSending(false);
+      }
+      return;
+    }
+
+    // Without a form endpoint yet, open mailto pre-filled cleanly so real visitors can actually reach Utkarsh!
+    const subject = encodeURIComponent(`Portfolio note from ${name.trim()}`);
+    const body = encodeURIComponent(`${message.trim()}\n\n— ${name.trim()} (${email.trim()})`);
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    setSubmitted(true);
+    setName('');
+    setEmail('');
+    setMessage('');
+  }
+
+  return (
+    <section
+      id="contact"
+      className="mx-auto max-w-6xl border-t-2 border-dashed border-[#262421]/18 px-4 py-16 sm:px-6 lg:py-24"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 20, rotate: -0.4 }}
+        whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+        viewport={{ once: true, amount: 'some' }}
+        transition={{ duration: 0.5 }}
+        className="relative"
+      >
+        <div
+          className="tape-strip pointer-events-none absolute -top-3 left-10 z-20 h-6 w-20 rotate-[-2.5deg]"
+          aria-hidden="true"
+        />
+        <div
+          className="tape-strip pointer-events-none absolute -top-3 right-10 z-20 hidden h-6 w-20 rotate-[2deg] sm:block"
+          aria-hidden="true"
+        />
+
+        {/* Classic Airmail Postcard Frame */}
+        <div className="paper-card overflow-hidden rounded-xl bg-[#fffdf8]">
+          <div className="airmail-stripe w-full" aria-hidden="true" />
+
+          <div className="relative p-6 sm:p-10">
+            {/* Postage stamp badge */}
+            <div
+              className="pointer-events-none absolute top-6 right-6 hidden flex-col items-center justify-center rounded border-2 border-dashed border-[#a63a2b]/65 bg-[#f8f4ea] px-3 py-2 text-center rotate-[6deg] md:flex"
+              aria-hidden="true"
+            >
+              <PaperPlaneMark className="h-6 w-6" />
+              <span className="mt-0.5 font-mono text-[8px] font-bold uppercase tracking-widest text-[#a63a2b]">
+                Air Mail
+              </span>
+              <span className="font-mono text-[7px] text-[#5a544b]">2026</span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <span className="paper-banner inline-block rounded px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#262421]">
+                  05 · Postcard
+                </span>
+                <h2 className="mt-3 font-display text-3xl font-bold text-[#262421] sm:text-4xl">
+                  Let&apos;s build something together.
+                </h2>
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-[#5a544b] sm:text-base">
+                  Open to internships, full-time roles, open source collaborations, or chatting
+                  about competitive programming and engineering.
+                </p>
+
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="paper-btn-primary inline-flex items-center gap-2 rounded-lg px-5 py-2.5 font-display text-lg font-bold"
+                  >
+                    <Mail className="h-4 w-4" />
+                    <span>Send an email</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="paper-btn-secondary inline-flex cursor-pointer items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-4 w-4 text-[#286449]" />
+                        <span className="text-[#286449]">Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-4 w-4 text-[#5a544b]" />
+                        <span>Copy address</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <div className="mt-7 flex flex-wrap items-center gap-5 border-t border-dashed border-[#262421]/20 pt-5 font-mono text-xs text-[#262421]">
+                  <a
+                    href={profile.socials.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-[#a63a2b] hover:underline"
+                  >
+                    <span>GitHub</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={profile.socials.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-[#a63a2b] hover:underline"
+                  >
+                    <span>LinkedIn</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                  {profile.socials.gitlab && (
+                    <a
+                      href={profile.socials.gitlab}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 hover:text-[#a63a2b] hover:underline"
+                    >
+                      <span>GitLab (GNOME)</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                  {profile.socials.x && (
+                    <a
+                      href={profile.socials.x}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 hover:text-[#a63a2b] hover:underline"
+                    >
+                      <span>X</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <div className="lg:col-span-6 lg:border-l-2 lg:border-dashed lg:border-[#262421]/18 lg:pl-10">
+                {submitted ? (
+                  <motion.div
+                    initial={{ scale: 0.92, opacity: 0, rotate: -1 }}
+                    animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+                    className="sticky-note flex h-full min-h-[250px] flex-col items-center justify-center rounded-lg p-6 text-center"
+                  >
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ type: 'spring', stiffness: 450, damping: 16, delay: 0.1 }}
+                      className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#262421] bg-[#fffdf8] text-[#286449]"
+                    >
+                      <Check className="h-6 w-6" />
+                    </motion.div>
+                    <h3 className="mt-4 font-display text-2xl font-bold text-[#262421]">
+                      {hasEndpoint ? 'Message delivered!' : 'Draft opened in email app!'}
+                    </h3>
+                    <p className="mt-2 max-w-sm text-sm text-[#4e4941]">
+                      {hasEndpoint
+                        ? `Thanks for reaching out — I'll reply to you shortly from ${profile.email}.`
+                        : `If your mail app didn't open automatically, email me directly at ${profile.email}.`}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setSubmitted(false)}
+                      className="paper-btn-secondary mt-5 cursor-pointer rounded-lg px-4 py-1.5 text-xs font-semibold"
+                    >
+                      Write another note
+                    </button>
+                  </motion.div>
+                ) : (
+                  <form
+                    onSubmit={handleSubmit}
+                    className="space-y-4 rounded-xl border border-[#262421]/35 bg-[#f1ebdc] p-5 sm:p-6"
+                  >
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="contact-name"
+                          className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5a544b]"
+                        >
+                          From (Name)
+                        </label>
+                        <input
+                          id="contact-name"
+                          type="text"
+                          required
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          placeholder="Alex Rivera"
+                          className="w-full rounded-lg border border-[#262421]/45 bg-[#fffdf8] px-3 py-2 text-sm text-[#262421] placeholder-[#9c9486] focus:border-[#a63a2b] focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="contact-email"
+                          className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5a544b]"
+                        >
+                          Reply-To (Email)
+                        </label>
+                        <input
+                          id="contact-email"
+                          type="email"
+                          required
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          placeholder="alex@example.com"
+                          className="w-full rounded-lg border border-[#262421]/45 bg-[#fffdf8] px-3 py-2 text-sm text-[#262421] placeholder-[#9c9486] focus:border-[#a63a2b] focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-message"
+                        className="mb-1 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5a544b]"
+                      >
+                        Message
+                      </label>
+                      <textarea
+                        id="contact-message"
+                        rows={4}
+                        required
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                        placeholder="Write a quick note..."
+                        className="w-full resize-none rounded-lg border border-[#262421]/45 bg-[#fffdf8] px-3 py-2 text-sm text-[#262421] placeholder-[#9c9486] focus:border-[#a63a2b] focus:outline-none"
+                      />
+                    </div>
+
+                    {errorMsg && (
+                      <p className="rounded-lg border border-[#a63a2b] bg-[#f8e6e2] px-3 py-2 text-xs text-[#a63a2b]">
+                        {errorMsg}
+                      </p>
+                    )}
+
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                      <span className="font-mono text-[11px] text-[#5a544b]">
+                        {hasEndpoint ? 'Direct inbox delivery' : 'Opens your email client'}
+                      </span>
+                      <button
+                        type="submit"
+                        disabled={sending}
+                        className="paper-btn-primary inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-4 py-2 font-display text-sm font-bold disabled:opacity-60"
+                      >
+                        <span>{sending ? 'Sending...' : 'Stamp & Send'}</span>
+                        <Send className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </form>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="airmail-stripe w-full" aria-hidden="true" />
+        </div>
+      </motion.div>
+    </section>
+  );
+}

@@ -1,0 +1,1659 @@
+{
+  "profile": {
+    "name": "Utkarsh Kannaujiya",
+    "shortName": "Utkarsh",
+    "monogram": "UK",
+    "role": "1st-Year B.Tech Student & Open Source Contributor",
+    "heroTitleStart": "Learning, Building &",
+    "heroTitleHighlight": "Shipping in Public",
+    "heroTitleEnd": "",
+    "bannerText": "B.Tech AI & Data Engg. @ IIIT Kota · Open Source & Web",
+    "bio": "First-year B.Tech student in Artificial Intelligence & Data Engineering at IIIT Kota — contributing upstream to GNOME, RISC-V & cloud-native projects, building on the web, and leveling up in CP & DSA.",
+    "calloutPrefix": "Less noise, ",
+    "calloutStrike": "fake buzzwords",
+    "calloutMiddle": " — real PRs, builds & ",
+    "calloutHighlight": "steady progress.",
+    "stickyTitle": "1st-Year Dev Notebook",
+    "stickySubtitle": "GNOME · RISC-V · Web · CP",
+    "stickyBody": "Currently a 1st-year B.Tech student shipping upstream fixes, winning hackathons & learning fast.",
+    "location": "India",
+    "timezone": "Asia/Kolkata",
+    "email": "utkarshkannaujiya05@gmail.com",
+    "resumeUrl": "",
+    "socials": {
+      "github": "https://github.com/utk4rshcodes",
+      "linkedin": "https://www.linkedin.com/in/utkarsh-kannaujiya-220905427/",
+      "gitlab": "https://gitlab.gnome.org/utkarshk2k27",
+      "x": ""
+    },
+    "aboutParagraphs": [
+      "I am a first-year B.Tech student in Artificial Intelligence and Data Engineering at the Indian Institute of Information Technology (IIIT Kota) who jumped straight into real-world open source — contributing fixes and discussions to upstream projects like GNOME (on GitLab), RISC-V, Kubeflow, and PipeCD.",
+      "Outside of open source, I enjoy building web apps for hackathons, making small games for fun, and steadily sharpening my problem-solving across LeetCode, Codeforces, and CodeChef."
+    ],
+    "goals": [
+      "Make more exciting projects",
+      "Excel in CP and DSA",
+      "Learn and contribute to more organisations"
+    ],
+    "quickFacts": [
+      {
+        "label": "College",
+        "value": "IIIT Kota"
+      },
+      {
+        "label": "Branch",
+        "value": "AI & Data Engg."
+      },
+      {
+        "label": "Open Source",
+        "value": "GNOME · RISC-V · CNCF"
+      },
+      {
+        "label": "CP Platforms",
+        "value": "LC · CF · CC"
+      }
+    ],
+    "contactEndpoint": ""
+  },
+  "projects": [
+    {
+      "id": "hackathon-winner",
+      "index": "01",
+      "title": "Codec 2026 Hackathon Project",
+      "tagline": "Winning team web project built at Codec 2026",
+      "description": "A team web application built at the Codec 2026 hackathon that went on to win. Explore the live deployment below.",
+      "category": "Full-Stack",
+      "year": "2026",
+      "role": "Team Project · Winner",
+      "tags": [
+        "Web Dev",
+        "Full-Stack",
+        "Codec 2026",
+        "Winner"
+      ],
+      "visual": "hackathon",
+      "liveUrl": "https://hackodec-bug2.onrender.com/",
+      "repoUrl": "",
+      "featured": true,
+      "details": {
+        "overview": "Built with my team for the Codec 2026 hackathon and won. The source repository lives on a teammate's GitHub account, so the live deployment is linked directly here.",
+        "challenge": "Taking an idea from blank canvas to a working, demo-ready website inside a tight hackathon deadline.",
+        "solution": "Collaborated as a team to ship a clean, reliable end-to-end user flow ready for live judging.",
+        "highlights": [
+          "Winner at the Codec 2026 hackathon.",
+          "Built and shipped as a team under tight hackathon deadlines.",
+          "Live deployment hosted on Render and linked directly."
+        ],
+        "metrics": [
+          {
+            "label": "Event",
+            "value": "Codec 2026"
+          },
+          {
+            "label": "Result",
+            "value": "Winner"
+          },
+          {
+            "label": "Build",
+            "value": "Team"
+          }
+        ]
+      }
+    },
+    {
+      "id": "darbar-game",
+      "index": "02",
+      "title": "Darbar Game",
+      "tagline": "Raja Mantri Chor Sipahi — pass-and-play, solo bots & private rooms",
+      "description": "A digital take on the classic Indian chit game Raja Mantri Chor Sipahi, featuring pass-and-play, solo bot matches, and private multiplayer rooms right in the browser.",
+      "category": "Frontend",
+      "year": "2026",
+      "role": "Creator",
+      "tags": [
+        "JavaScript",
+        "Multiplayer",
+        "Game",
+        "GitHub Pages"
+      ],
+      "visual": "game",
+      "liveUrl": "https://utk4rshcodes.github.io/darbar-game/",
+      "repoUrl": "https://github.com/utk4rshcodes/darbar-game",
+      "details": {
+        "overview": "Built for fun to bring the classic Raja Mantri Chor Sipahi parlor game to the browser with three playable modes: pass-and-play, solo bots, and private multiplayer rooms.",
+        "challenge": "Managing turn order, secret role reveals, scoring, and smooth gameplay cleanly across solo, local, and private-room sessions.",
+        "solution": "Designed a crisp, fast-loading browser experience hosted on GitHub Pages so friends can jump straight in with zero installs.",
+        "highlights": [
+          "Pass-and-play mode for playing together on a single device.",
+          "Solo mode against bots when playing alone.",
+          "Private multiplayer rooms so friends can join from anywhere."
+        ],
+        "metrics": [
+          {
+            "label": "Modes",
+            "value": "3 Modes"
+          },
+          {
+            "label": "Stack",
+            "value": "JavaScript"
+          },
+          {
+            "label": "Host",
+            "value": "GH Pages"
+          }
+        ]
+      }
+    }
+  ],
+  "openSource": {
+    "summaryNote": "Auto-synced from GitHub (utk4rshcodes) and GNOME GitLab (utkarshk2k27) every 6 hours via GitHub Actions.",
+    "orgs": [
+      {
+        "id": "gitlab-org-gnome",
+        "name": "GNOME",
+        "handle": "@utkarshk2k27",
+        "role": "Contributor",
+        "period": "Active 2026",
+        "reposCount": 5,
+        "url": "https://gitlab.gnome.org/utkarshk2k27",
+        "focus": "Contributing on GitLab across evolution-data-server, gnome-calendar, librsvg, showtime, gnome-shell.",
+        "source": "gitlab"
+      },
+      {
+        "id": "gh-contrib-riscv",
+        "name": "riscv",
+        "handle": "@riscv",
+        "role": "Contributor",
+        "period": "Active 2026",
+        "reposCount": 1,
+        "url": "https://github.com/riscv",
+        "focus": "Pull requests submitted to riscv/riscv-unified-db.",
+        "source": "github"
+      },
+      {
+        "id": "gh-contrib-kubeflow",
+        "name": "kubeflow",
+        "handle": "@kubeflow",
+        "role": "Contributor",
+        "period": "Active 2026",
+        "reposCount": 1,
+        "url": "https://github.com/kubeflow",
+        "focus": "Pull requests submitted to kubeflow/spark-operator.",
+        "source": "github"
+      },
+      {
+        "id": "gh-contrib-pipe-cd",
+        "name": "pipe-cd",
+        "handle": "@pipe-cd",
+        "role": "Contributor",
+        "period": "Active 2026",
+        "reposCount": 1,
+        "url": "https://github.com/pipe-cd",
+        "focus": "Pull requests submitted to pipe-cd/pipecd.",
+        "source": "github"
+      },
+      {
+        "id": "gh-contrib-foss42",
+        "name": "foss42",
+        "handle": "@foss42",
+        "role": "Contributor",
+        "period": "Active 2026",
+        "reposCount": 1,
+        "url": "https://github.com/foss42",
+        "focus": "Pull requests submitted to foss42/apidash.",
+        "source": "github"
+      },
+      {
+        "id": "gh-contrib-AyushSrivastava1818",
+        "name": "AyushSrivastava1818",
+        "handle": "@AyushSrivastava1818",
+        "role": "Contributor",
+        "period": "Active 2026",
+        "reposCount": 1,
+        "url": "https://github.com/AyushSrivastava1818",
+        "focus": "Pull requests submitted to AyushSrivastava1818/Reverie-2k27.",
+        "source": "github"
+      }
+    ],
+    "records": [
+      {
+        "id": "gh-pr-7224593165",
+        "org": "riscv",
+        "repo": "riscv/riscv-unified-db",
+        "number": "#3104",
+        "title": "fix(idl): truncate toward zero when constant-folding signed / and %",
+        "status": "Open",
+        "date": "2026-12-25",
+        "summary": "Open pull request awaiting review (auto-synced from GitHub).",
+        "url": "https://github.com/riscv/riscv-unified-db/pull/3104",
+        "tags": [
+          "GitHub",
+          "PR Open"
+        ],
+        "source": "github"
+      },
+      {
+        "id": "gh-pr-7249395685",
+        "org": "kubeflow",
+        "repo": "kubeflow/spark-operator",
+        "number": "#3402",
+        "title": "fix(webhook): normalize ConfigMap mount paths before collision checks",
+        "status": "Open",
+        "date": "2026-12-24",
+        "summary": "Open pull request awaiting review (auto-synced from GitHub).",
+        "url": "https://github.com/kubeflow/spark-operator/pull/3402",
+        "tags": [
+          "GitHub",
+          "PR Open"
+        ],
+        "source": "github"
+      },
+      {
+        "id": "gh-pr-7133860382",
+        "org": "pipe-cd",
+        "repo": "pipe-cd/pipecd",
+        "number": "#7842",
+        "title": "Skip modifying unmatched ELB listener rules in ECS plugin",
+        "status": "Open",
+        "date": "2026-12-24",
+        "summary": "Open pull request awaiting review (auto-synced from GitHub).",
+        "url": "https://github.com/pipe-cd/pipecd/pull/7842",
+        "tags": [
+          "GitHub",
+          "PR Open"
+        ],
+        "source": "github"
+      },
+      {
+        "id": "gh-pr-7224373282",
+        "org": "riscv",
+        "repo": "riscv/riscv-unified-db",
+        "number": "#3103",
+        "title": "fix(isa): save xIE to xPIE and clear xIE on trap entry",
+        "status": "Open",
+        "date": "2026-12-23",
+        "summary": "Open pull request awaiting review (auto-synced from GitHub).",
+        "url": "https://github.com/riscv/riscv-unified-db/pull/3103",
+        "tags": [
+          "GitHub",
+          "PR Open"
+        ],
+        "source": "github"
+      },
+      {
+        "id": "gnome-mr-evolution-data-server-327",
+        "org": "GNOME",
+        "repo": "GNOME/evolution-data-server",
+        "number": "!327",
+        "title": "I#395 - Prefix D-Bus and proxy errors with call context",
+        "status": "Open",
+        "date": "2026-12-22",
+        "summary": "GNOME GitLab merge request (opened, auto-synced from Atom feed).",
+        "url": "https://gitlab.gnome.org/GNOME/evolution-data-server/-/merge_requests/327",
+        "tags": [
+          "GNOME",
+          "GitLab",
+          "MR"
+        ],
+        "source": "gitlab"
+      },
+      {
+        "id": "gh-pr-7135689469",
+        "org": "foss42",
+        "repo": "foss42/apidash",
+        "number": "#2041",
+        "title": "fix: key AuthPage per request to prevent stale auth credentials (#2040)",
+        "status": "Closed",
+        "date": "2026-12-22",
+        "summary": "Closed pull request (auto-synced from GitHub).",
+        "url": "https://github.com/foss42/apidash/pull/2041",
+        "tags": [
+          "GitHub",
+          "PR Closed"
+        ],
+        "source": "github"
+      },
+      {
+        "id": "gnome-mr-gnome-calendar-902",
+        "org": "GNOME",
+        "repo": "GNOME/gnome-calendar",
+        "number": "!902",
+        "title": "Merge request !902 in GNOME/gnome-calendar",
+        "status": "Open",
+        "date": "2026-12-21",
+        "summary": "GNOME GitLab merge request (commented on, auto-synced from Atom feed).",
+        "url": "https://gitlab.gnome.org/GNOME/gnome-calendar/-/merge_requests/902#note_2972692",
+        "tags": [
+          "GNOME",
+          "GitLab",
+          "MR"
+        ],
+        "source": "gitlab"
+      },
+      {
+        "id": "gh-pr-7157297255",
+        "org": "AyushSrivastava1818",
+        "repo": "AyushSrivastava1818/Reverie-2k27",
+        "number": "#12",
+        "title": "fix(mobile): crisp landscape Phaser text and larger Desktop-site touch controls",
+        "status": "Merged",
+        "date": "2026-12-21",
+        "summary": "Merged pull request (auto-synced from GitHub).",
+        "url": "https://github.com/AyushSrivastava1818/Reverie-2k27/pull/12",
+        "tags": [
+          "GitHub",
+          "PR Merged"
+        ],
+        "source": "github"
+      },
+      {
+        "id": "gh-pr-7150036262",
+        "org": "AyushSrivastava1818",
+        "repo": "AyushSrivastava1818/Reverie-2k27",
+        "number": "#6",
+        "title": "fix: recover from stale lazy-loaded chunk errors after deploys",
+        "status": "Merged",
+        "date": "2026-12-21",
+        "summary": "Merged pull request (auto-synced from GitHub).",
+        "url": "https://github.com/AyushSrivastava1818/Reverie-2k27/pull/6",
+        "tags": [
+          "GitHub",
+          "PR Merged"
+        ],
+        "source": "github"
+      },
+      {
+        "id": "gh-pr-7109677230",
+        "org": "riscv",
+        "repo": "riscv/riscv-unified-db",
+        "number": "#3053",
+        "title": "fix(idl): apply acquire ordering after access in LR/SC",
+        "status": "Open",
+        "date": "2026-12-20",
+        "summary": "Open pull request awaiting review (auto-synced from GitHub).",
+        "url": "https://github.com/riscv/riscv-unified-db/pull/3053",
+        "tags": [
+          "GitHub",
+          "PR Open"
+        ],
+        "source": "github"
+      },
+      {
+        "id": "gh-pr-7109929567",
+        "org": "riscv",
+        "repo": "riscv/riscv-unified-db",
+        "number": "#3054",
+        "title": "fix(ext): remove EBREAK-only breakpoint params from Sstvala and Shvstvala",
+        "status": "Merged",
+        "date": "2026-12-20",
+        "summary": "Merged pull request (auto-synced from GitHub).",
+        "url": "https://github.com/riscv/riscv-unified-db/pull/3054",
+        "tags": [
+          "GitHub",
+          "PR Merged"
+        ],
+        "source": "github"
+      },
+      {
+        "id": "gnome-issue-librsvg-1255",
+        "org": "GNOME",
+        "repo": "GNOME/librsvg",
+        "number": "#1255",
+        "title": "Issue discussion #1255 in GNOME/librsvg",
+        "status": "Issue",
+        "date": "2026-12-19",
+        "summary": "Contributed via issue discussion on GNOME GitLab.",
+        "url": "https://gitlab.gnome.org/GNOME/librsvg/-/issues/1255#note_2971630",
+        "tags": [
+          "GNOME",
+          "GitLab",
+          "Issue"
+        ],
+        "source": "gitlab"
+      },
+      {
+        "id": "gh-pr-7122824076",
+        "org": "pipe-cd",
+        "repo": "pipe-cd/pipecd",
+        "number": "#7839",
+        "title": "Fix ECS plugin RunTask dropping task definition revision",
+        "status": "Open",
+        "date": "2026-12-19",
+        "summary": "Open pull request awaiting review (auto-synced from GitHub).",
+        "url": "https://github.com/pipe-cd/pipecd/pull/7839",
+        "tags": [
+          "GitHub",
+          "PR Open"
+        ],
+        "source": "github"
+      },
+      {
+        "id": "gh-pr-7119028034",
+        "org": "AyushSrivastava1818",
+        "repo": "AyushSrivastava1818/Reverie-2k27",
+        "number": "#3",
+        "title": "fix(arcade): allow navigating back to START/HUB island and open Main …",
+        "status": "Closed",
+        "date": "2026-12-19",
+        "summary": "Closed pull request (auto-synced from GitHub).",
+        "url": "https://github.com/AyushSrivastava1818/Reverie-2k27/pull/3",
+        "tags": [
+          "GitHub",
+          "PR Closed"
+        ],
+        "source": "github"
+      },
+      {
+        "id": "gh-pr-7107760634",
+        "org": "AyushSrivastava1818",
+        "repo": "AyushSrivastava1818/Reverie-2k27",
+        "number": "#2",
+        "title": "Utkarsh",
+        "status": "Merged",
+        "date": "2026-12-19",
+        "summary": "Merged pull request (auto-synced from GitHub).",
+        "url": "https://github.com/AyushSrivastava1818/Reverie-2k27/pull/2",
+        "tags": [
+          "GitHub",
+          "PR Merged"
+        ],
+        "source": "github"
+      },
+      {
+        "id": "gh-pr-7100493178",
+        "org": "foss42",
+        "repo": "foss42/apidash",
+        "number": "#2029",
+        "title": "fix: manage and dispose TextEditingController in ReadOnlyTextField (#1994)",
+        "status": "Open",
+        "date": "2026-12-18",
+        "summary": "Open pull request awaiting review (auto-synced from GitHub).",
+        "url": "https://github.com/foss42/apidash/pull/2029",
+        "tags": [
+          "GitHub",
+          "PR Open"
+        ],
+        "source": "github"
+      },
+      {
+        "id": "gnome-issue-gnome-calendar-1673",
+        "org": "GNOME",
+        "repo": "GNOME/gnome-calendar",
+        "number": "#1673",
+        "title": "Issue discussion #1673 in GNOME/gnome-calendar",
+        "status": "Issue",
+        "date": "2026-12-12",
+        "summary": "Contributed via issue discussion on GNOME GitLab.",
+        "url": "https://gitlab.gnome.org/GNOME/gnome-calendar/-/issues/1673#note_2964666",
+        "tags": [
+          "GNOME",
+          "GitLab",
+          "Issue"
+        ],
+        "source": "gitlab"
+      },
+      {
+        "id": "gh-pr-6953429367",
+        "org": "foss42",
+        "repo": "foss42/apidash",
+        "number": "#1995",
+        "title": "fix: manage and dispose TextEditingController in ReadOnlyTextField (#1994)",
+        "status": "Closed",
+        "date": "2026-12-12",
+        "summary": "Closed pull request (auto-synced from GitHub).",
+        "url": "https://github.com/foss42/apidash/pull/1995",
+        "tags": [
+          "GitHub",
+          "PR Closed"
+        ],
+        "source": "github"
+      },
+      {
+        "id": "gnome-mr-evolution-data-server-306",
+        "org": "GNOME",
+        "repo": "GNOME/evolution-data-server",
+        "number": "!306",
+        "title": "Merge request !306 in GNOME/evolution-data-server",
+        "status": "Open",
+        "date": "2026-12-07",
+        "summary": "GNOME GitLab merge request (commented on, auto-synced from Atom feed).",
+        "url": "https://gitlab.gnome.org/GNOME/evolution-data-server/-/merge_requests/306#note_2960196",
+        "tags": [
+          "GNOME",
+          "GitLab",
+          "MR"
+        ],
+        "source": "gitlab"
+      },
+      {
+        "id": "gnome-issue-evolution-data-server-669",
+        "org": "GNOME",
+        "repo": "GNOME/evolution-data-server",
+        "number": "#669",
+        "title": "Issue discussion #669 in GNOME/evolution-data-server",
+        "status": "Issue",
+        "date": "2026-11-25",
+        "summary": "Contributed via issue discussion on GNOME GitLab.",
+        "url": "https://gitlab.gnome.org/GNOME/evolution-data-server/-/issues/669#note_2946833",
+        "tags": [
+          "GNOME",
+          "GitLab",
+          "Issue"
+        ],
+        "source": "gitlab"
+      },
+      {
+        "id": "gnome-issue-showtime-295",
+        "org": "GNOME",
+        "repo": "GNOME/showtime",
+        "number": "#295",
+        "title": "Issue discussion #295 in GNOME/showtime",
+        "status": "Issue",
+        "date": "2026-11-23",
+        "summary": "Contributed via issue discussion on GNOME GitLab.",
+        "url": "https://gitlab.gnome.org/GNOME/showtime/-/issues/295#note_2944888",
+        "tags": [
+          "GNOME",
+          "GitLab",
+          "Issue"
+        ],
+        "source": "gitlab"
+      },
+      {
+        "id": "gnome-issue-gnome-shell-9549",
+        "org": "GNOME",
+        "repo": "GNOME/gnome-shell",
+        "number": "#9549",
+        "title": "Issue discussion #9549 in GNOME/gnome-shell",
+        "status": "Issue",
+        "date": "2026-11-23",
+        "summary": "Contributed via issue discussion on GNOME GitLab.",
+        "url": "https://gitlab.gnome.org/GNOME/gnome-shell/-/issues/9549#note_2944855",
+        "tags": [
+          "GNOME",
+          "GitLab",
+          "Issue"
+        ],
+        "source": "gitlab"
+      }
+    ],
+    "gnome": {
+      "handle": "utkarshk2k27",
+      "profileUrl": "https://gitlab.gnome.org/utkarshk2k27",
+      "totalContributions": 44,
+      "activeDays": 17,
+      "mergeRequestsCount": 3,
+      "issuesCount": 5,
+      "projects": [
+        "evolution-data-server",
+        "gnome-calendar",
+        "librsvg",
+        "showtime",
+        "gnome-shell"
+      ],
+      "calendar": {
+        "2026-11-07": 6,
+        "2026-11-08": 1,
+        "2026-11-14": 5,
+        "2026-11-16": 1,
+        "2026-11-17": 4,
+        "2026-11-18": 3,
+        "2026-11-19": 2,
+        "2026-11-23": 4,
+        "2026-11-25": 3,
+        "2026-11-26": 2,
+        "2026-12-06": 1,
+        "2026-12-07": 2,
+        "2026-12-12": 3,
+        "2026-12-17": 3,
+        "2026-12-19": 2,
+        "2026-12-21": 1,
+        "2026-12-22": 1
+      }
+    },
+    "heatmap": [
+      {
+        "date": "2026-06-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-29",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-06-30",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-01",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-02",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-03",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-04",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-05",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-07",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-08",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-09",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-10",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-11",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-12",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-13",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-14",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-15",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-16",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-17",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-18",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-19",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-21",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-22",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-23",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-24",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-25",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-26",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-29",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-30",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-07-31",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-01",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-02",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-03",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-04",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-05",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-07",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-08",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-09",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-10",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-11",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-12",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-13",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-14",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-15",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-16",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-17",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-18",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-19",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-21",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-22",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-23",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-24",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-25",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-26",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-29",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-30",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-08-31",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-01",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-02",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-03",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-04",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-05",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-07",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-08",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-09",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-10",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-11",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-12",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-13",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-14",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-15",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-16",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-17",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-18",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-19",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-21",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-22",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-23",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-24",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-25",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-26",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-29",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-30",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-01",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-02",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-03",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-04",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-05",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-07",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-08",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-09",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-10",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-11",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-12",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-13",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-14",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-15",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-16",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-17",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-18",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-19",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-21",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-22",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-23",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-24",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-25",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-26",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-29",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-30",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-31",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-01",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-02",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-03",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-04",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-05",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-07",
+        "count": 18,
+        "level": 4
+      },
+      {
+        "date": "2026-11-08",
+        "count": 3,
+        "level": 2
+      },
+      {
+        "date": "2026-11-09",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-10",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-11",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-12",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-13",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-14",
+        "count": 15,
+        "level": 4
+      },
+      {
+        "date": "2026-11-15",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-16",
+        "count": 3,
+        "level": 2
+      },
+      {
+        "date": "2026-11-17",
+        "count": 12,
+        "level": 4
+      },
+      {
+        "date": "2026-11-18",
+        "count": 9,
+        "level": 4
+      },
+      {
+        "date": "2026-11-19",
+        "count": 6,
+        "level": 4
+      },
+      {
+        "date": "2026-11-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-21",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-22",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-23",
+        "count": 12,
+        "level": 4
+      },
+      {
+        "date": "2026-11-24",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-25",
+        "count": 9,
+        "level": 4
+      },
+      {
+        "date": "2026-11-26",
+        "count": 6,
+        "level": 4
+      },
+      {
+        "date": "2026-11-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-29",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-30",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-01",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-02",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-03",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-04",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-05",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-06",
+        "count": 3,
+        "level": 2
+      },
+      {
+        "date": "2026-12-07",
+        "count": 6,
+        "level": 4
+      },
+      {
+        "date": "2026-12-08",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-09",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-10",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-11",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-12",
+        "count": 9,
+        "level": 4
+      },
+      {
+        "date": "2026-12-13",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-14",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-15",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-16",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-17",
+        "count": 9,
+        "level": 4
+      },
+      {
+        "date": "2026-12-18",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-19",
+        "count": 6,
+        "level": 4
+      },
+      {
+        "date": "2026-12-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-21",
+        "count": 3,
+        "level": 2
+      },
+      {
+        "date": "2026-12-22",
+        "count": 3,
+        "level": 2
+      },
+      {
+        "date": "2026-12-23",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-24",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-25",
+        "count": 0,
+        "level": 0
+      }
+    ],
+    "heatmapSource": "GitHub + GNOME GitLab",
+    "hiddenOrgs": [
+      "wagtail"
+    ]
+  },
+  "cp": {
+    "summaryNote": "Auto-synced from Codeforces, LeetCode, and CodeChef every 6 hours via GitHub Actions. Log manual takeaways and upsolves in Edit Notes.",
+    "leetcode": {
+      "handle": "utkarsh_codex",
+      "profileUrl": "https://leetcode.com/u/utkarsh_codex/",
+      "rating": 0,
+      "maxRating": 0,
+      "globalRank": "#4,222,571",
+      "solved": 28,
+      "easy": 28,
+      "easyTotal": 982,
+      "medium": 0,
+      "mediumTotal": 2166,
+      "hard": 0,
+      "hardTotal": 1004,
+      "badge": "Coder",
+      "contests": 0
+    },
+    "codeforces": {
+      "handle": "utk4rsh_codes",
+      "profileUrl": "https://codeforces.com/profile/utk4rsh_codes",
+      "rating": 351,
+      "maxRating": 351,
+      "rank": "Newbie",
+      "maxRank": "Newbie",
+      "solved": 0,
+      "contests": 1,
+      "bestRank": "#17,121"
+    },
+    "codechef": {
+      "handle": "utk4rsh_cc",
+      "profileUrl": "https://www.codechef.com/users/utk4rsh_cc",
+      "stars": 0,
+      "rating": 0,
+      "maxRating": 0,
+      "division": "Unrated",
+      "globalRank": "—",
+      "contests": 0,
+      "solved": 53,
+      "ratingHistory": []
+    },
+    "logs": [
+      {
+        "id": "cf-auto-2290",
+        "platform": "codeforces",
+        "title": "Codeforces Round 1134 (Div. 4)",
+        "kind": "Contest",
+        "difficulty": "Rank #17121",
+        "topic": "0 → 351 (+351)",
+        "date": "2026-11-12",
+        "note": "Auto-synced from Codeforces official API.",
+        "url": "https://codeforces.com/contest/2290"
+      }
+    ]
+  },
+  "experience": [
+    {
+      "period": "2026 — Present",
+      "role": "Open Source Contributor",
+      "company": "GNOME · RISC-V · Kubeflow · PipeCD",
+      "location": "Remote",
+      "summary": "Actively reading large codebases, reporting and discussing bugs, and opening upstream merge/pull requests across GitLab and GitHub.",
+      "highlights": [
+        "GNOME (GitLab): active across evolution-data-server, gnome-calendar, librsvg, showtime & gnome-shell.",
+        "GitHub: pull requests submitted across riscv-unified-db, spark-operator, pipecd, apidash, and more."
+      ]
+    },
+    {
+      "period": "2026",
+      "role": "Hackathon Winner",
+      "company": "Codec 2026",
+      "location": "India",
+      "summary": "Built and pitched a winning team web project at the Codec 2026 hackathon.",
+      "highlights": [
+        "Shipped a complete demoable web experience with my team under tight deadline pressure.",
+        "Live deployment: https://hackodec-bug2.onrender.com/"
+      ]
+    },
+    {
+      "period": "2026 — Present",
+      "role": "B.Tech — Artificial Intelligence & Data Engineering",
+      "company": "Indian Institute of Information Technology (IIIT Kota)",
+      "location": "Kota, India",
+      "summary": "First-year undergraduate building strong foundations in AI, data engineering, DSA, systems, and full-stack development.",
+      "highlights": [
+        "Practicing competitive programming & DSA regularly across LeetCode, Codeforces, and CodeChef.",
+        "Learning by shipping exciting projects and contributing to upstream open source organisations."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "title": "Web & Frontend",
+      "caption": "Sites, UI & interactive builds",
+      "items": [
+        "HTML & CSS",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Tailwind CSS",
+        "Game Basics"
+      ]
+    },
+    {
+      "title": "Open Source & Git",
+      "caption": "Upstream workflow & collaboration",
+      "items": [
+        "Git & GitHub",
+        "GitLab",
+        "Code Review",
+        "Issue Triage",
+        "Linux",
+        "CLI"
+      ]
+    },
+    {
+      "title": "CS & CP",
+      "caption": "Problem solving & fundamentals",
+      "items": [
+        "C++",
+        "Python",
+        "Data Structures",
+        "Algorithms",
+        "LeetCode",
+        "Codeforces"
+      ]
+    }
+  ],
+  "lastSyncedAt": "2026-12-25T09:00:47.640Z"
+}
