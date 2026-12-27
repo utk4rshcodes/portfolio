@@ -189,14 +189,14 @@
         "source": "gitlab"
       },
       {
-        "id": "gh-contrib-riscv",
-        "name": "riscv",
-        "handle": "@riscv",
+        "id": "gh-contrib-pipe-cd",
+        "name": "pipe-cd",
+        "handle": "@pipe-cd",
         "role": "Contributor",
         "period": "Active 2026",
         "reposCount": 1,
-        "url": "https://github.com/riscv",
-        "focus": "Pull requests submitted to riscv/riscv-unified-db.",
+        "url": "https://github.com/pipe-cd",
+        "focus": "Pull requests submitted to pipe-cd/pipecd.",
         "source": "github"
       },
       {
@@ -211,14 +211,14 @@
         "source": "github"
       },
       {
-        "id": "gh-contrib-pipe-cd",
-        "name": "pipe-cd",
-        "handle": "@pipe-cd",
+        "id": "gh-contrib-riscv",
+        "name": "riscv",
+        "handle": "@riscv",
         "role": "Contributor",
         "period": "Active 2026",
         "reposCount": 1,
-        "url": "https://github.com/pipe-cd",
-        "focus": "Pull requests submitted to pipe-cd/pipecd.",
+        "url": "https://github.com/riscv",
+        "focus": "Pull requests submitted to riscv/riscv-unified-db.",
         "source": "github"
       },
       {
@@ -234,6 +234,38 @@
       }
     ],
     "records": [
+      {
+        "id": "gh-pr-7122824076",
+        "org": "pipe-cd",
+        "repo": "pipe-cd/pipecd",
+        "number": "#7839",
+        "title": "Fix ECS plugin RunTask dropping task definition revision",
+        "status": "Closed",
+        "date": "2026-12-27",
+        "summary": "Closed pull request (auto-synced from GitHub).",
+        "url": "https://github.com/pipe-cd/pipecd/pull/7839",
+        "tags": [
+          "GitHub",
+          "PR Closed"
+        ],
+        "source": "github"
+      },
+      {
+        "id": "gh-pr-7307240195",
+        "org": "kubeflow",
+        "repo": "kubeflow/spark-operator",
+        "number": "#3417",
+        "title": "fix(sparkconnect): deep copy spec.server.service before CreateOrUpdate",
+        "status": "Open",
+        "date": "2026-12-27",
+        "summary": "Open pull request awaiting review (auto-synced from GitHub).",
+        "url": "https://github.com/kubeflow/spark-operator/pull/3417",
+        "tags": [
+          "GitHub",
+          "PR Open"
+        ],
+        "source": "github"
+      },
       {
         "id": "gh-pr-7224593165",
         "org": "riscv",
@@ -396,22 +428,6 @@
           "Issue"
         ],
         "source": "gitlab"
-      },
-      {
-        "id": "gh-pr-7122824076",
-        "org": "pipe-cd",
-        "repo": "pipe-cd/pipecd",
-        "number": "#7839",
-        "title": "Fix ECS plugin RunTask dropping task definition revision",
-        "status": "Open",
-        "date": "2026-12-19",
-        "summary": "Open pull request awaiting review (auto-synced from GitHub).",
-        "url": "https://github.com/pipe-cd/pipecd/pull/7839",
-        "tags": [
-          "GitHub",
-          "PR Open"
-        ],
-        "source": "github"
       },
       {
         "id": "gh-pr-7100493178",
@@ -594,14 +610,14 @@
       "profileUrl": "https://leetcode.com/u/utkarsh_codex/",
       "rating": 0,
       "maxRating": 0,
-      "globalRank": "#3,851,758",
+      "globalRank": "#3,853,416",
       "solved": 30,
       "easy": 30,
-      "easyTotal": 982,
+      "easyTotal": 983,
       "medium": 0,
-      "mediumTotal": 2166,
+      "mediumTotal": 2168,
       "hard": 0,
-      "hardTotal": 1004,
+      "hardTotal": 1005,
       "badge": "Coder",
       "contests": 0
     },
@@ -715,5 +731,5 @@
       ]
     }
   ],
-  "lastSyncedAt": "2026-12-27T03:58:35.336Z"
+  "lastSyncedAt": "2026-12-27T12:33:51.600Z"
 }
