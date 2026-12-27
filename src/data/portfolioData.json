@@ -189,6 +189,17 @@
         "source": "gitlab"
       },
       {
+        "id": "gh-contrib-riscv",
+        "name": "riscv",
+        "handle": "@riscv",
+        "role": "Contributor",
+        "period": "Active 2026",
+        "reposCount": 1,
+        "url": "https://github.com/riscv",
+        "focus": "Pull requests submitted to riscv/riscv-unified-db.",
+        "source": "github"
+      },
+      {
         "id": "gh-contrib-pipe-cd",
         "name": "pipe-cd",
         "handle": "@pipe-cd",
@@ -211,17 +222,6 @@
         "source": "github"
       },
       {
-        "id": "gh-contrib-riscv",
-        "name": "riscv",
-        "handle": "@riscv",
-        "role": "Contributor",
-        "period": "Active 2026",
-        "reposCount": 1,
-        "url": "https://github.com/riscv",
-        "focus": "Pull requests submitted to riscv/riscv-unified-db.",
-        "source": "github"
-      },
-      {
         "id": "gh-contrib-foss42",
         "name": "foss42",
         "handle": "@foss42",
@@ -234,6 +234,22 @@
       }
     ],
     "records": [
+      {
+        "id": "gh-pr-7224373282",
+        "org": "riscv",
+        "repo": "riscv/riscv-unified-db",
+        "number": "#3103",
+        "title": "fix(isa): save xIE to xPIE and clear xIE on trap entry",
+        "status": "Open",
+        "date": "2026-12-27",
+        "summary": "Open pull request awaiting review (auto-synced from GitHub).",
+        "url": "https://github.com/riscv/riscv-unified-db/pull/3103",
+        "tags": [
+          "GitHub",
+          "PR Open"
+        ],
+        "source": "github"
+      },
       {
         "id": "gh-pr-7122824076",
         "org": "pipe-cd",
@@ -308,22 +324,6 @@
         "date": "2026-12-24",
         "summary": "Open pull request awaiting review (auto-synced from GitHub).",
         "url": "https://github.com/pipe-cd/pipecd/pull/7842",
-        "tags": [
-          "GitHub",
-          "PR Open"
-        ],
-        "source": "github"
-      },
-      {
-        "id": "gh-pr-7224373282",
-        "org": "riscv",
-        "repo": "riscv/riscv-unified-db",
-        "number": "#3103",
-        "title": "fix(isa): save xIE to xPIE and clear xIE on trap entry",
-        "status": "Open",
-        "date": "2026-12-23",
-        "summary": "Open pull request awaiting review (auto-synced from GitHub).",
-        "url": "https://github.com/riscv/riscv-unified-db/pull/3103",
         "tags": [
           "GitHub",
           "PR Open"
@@ -611,8 +611,8 @@
       "rating": 0,
       "maxRating": 0,
       "globalRank": "#3,853,416",
-      "solved": 30,
-      "easy": 30,
+      "solved": 34,
+      "easy": 34,
       "easyTotal": 983,
       "medium": 0,
       "mediumTotal": 2168,
@@ -731,5 +731,5 @@
       ]
     }
   ],
-  "lastSyncedAt": "2026-12-27T12:33:51.600Z"
+  "lastSyncedAt": "2026-12-27T21:49:22.349Z"
 }
