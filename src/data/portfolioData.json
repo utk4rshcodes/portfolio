@@ -73,7 +73,7 @@
       ],
       "visual": "hackathon",
       "liveUrl": "https://hackodec-bug2.onrender.com/",
-      "repoUrl": "",
+      "repoUrl": "https://github.com/naitikvrsh/Hackodec_Bug2",
       "featured": true,
       "details": {
         "overview": "AegisGuard is a prompt-injection firewall designed to identify malicious instructions hidden inside documents, emails and external inputs before they reach AI agents. Built as a team project and awarded as winner of Codec 2026.",
@@ -126,7 +126,7 @@
             "description": "Dedicated evaluation module inside the live web application for running and inspecting test scenarios alongside Activity & Config."
           }
         ],
-        "achievement": "Built as a team project and awarded as winner of Codec 2026. The source repository is hosted on a teammate's GitHub account, so the live Render deployment is linked directly.",
+        "achievement": "Built as a team project and awarded as winner of Codec 2026. Source repository is hosted on teammate @naitikvrsh's GitHub alongside the live Render deployment.",
         "stackNote": "Verified from the live application frontend: React, Vite, Tailwind CSS, plus Gemini 1.5 Flash agent mode with a local extractive (offline-safe) fallback."
       }
     },
