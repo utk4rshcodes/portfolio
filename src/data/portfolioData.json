@@ -183,21 +183,10 @@
         "handle": "@utkarshk2k27",
         "role": "Contributor",
         "period": "Active 2026",
-        "reposCount": 5,
+        "reposCount": 3,
         "url": "https://gitlab.gnome.org/utkarshk2k27",
-        "focus": "Contributing on GitLab across evolution-data-server, gnome-calendar, librsvg, showtime, gnome-shell.",
+        "focus": "Contributing on GitLab across evolution-data-server, gnome-calendar, librsvg.",
         "source": "gitlab"
-      },
-      {
-        "id": "gh-contrib-riscv",
-        "name": "riscv",
-        "handle": "@riscv",
-        "role": "Contributor",
-        "period": "Active 2026",
-        "reposCount": 1,
-        "url": "https://github.com/riscv",
-        "focus": "Pull requests submitted to riscv/riscv-unified-db.",
-        "source": "github"
       },
       {
         "id": "gh-contrib-pipe-cd",
@@ -208,6 +197,17 @@
         "reposCount": 1,
         "url": "https://github.com/pipe-cd",
         "focus": "Pull requests submitted to pipe-cd/pipecd.",
+        "source": "github"
+      },
+      {
+        "id": "gh-contrib-riscv",
+        "name": "riscv",
+        "handle": "@riscv",
+        "role": "Contributor",
+        "period": "Active 2026",
+        "reposCount": 1,
+        "url": "https://github.com/riscv",
+        "focus": "Pull requests submitted to riscv/riscv-unified-db.",
         "source": "github"
       },
       {
@@ -235,13 +235,114 @@
     ],
     "records": [
       {
+        "id": "gnome-mr-evolution-data-server-336",
+        "org": "GNOME",
+        "repo": "GNOME/evolution-data-server",
+        "number": "!336",
+        "title": "e-time-utils: Detect two-digit years when strptime falls back to %x",
+        "status": "Open",
+        "date": "2026-12-28",
+        "summary": "Open merge request on GNOME GitLab (auto-synced).",
+        "url": "https://gitlab.gnome.org/GNOME/evolution-data-server/-/merge_requests/336",
+        "tags": [
+          "GNOME",
+          "GitLab",
+          "MR"
+        ],
+        "source": "gitlab"
+      },
+      {
+        "id": "gnome-mr-evolution-data-server-335",
+        "org": "GNOME",
+        "repo": "GNOME/evolution-data-server",
+        "number": "!335",
+        "title": "ERemindersWidget: Let the Reminders window shrink with long descriptions",
+        "status": "Open",
+        "date": "2026-12-28",
+        "summary": "Open merge request on GNOME GitLab (auto-synced).",
+        "url": "https://gitlab.gnome.org/GNOME/evolution-data-server/-/merge_requests/335",
+        "tags": [
+          "GNOME",
+          "GitLab",
+          "MR"
+        ],
+        "source": "gitlab"
+      },
+      {
+        "id": "gnome-mr-evolution-data-server-333",
+        "org": "GNOME",
+        "repo": "GNOME/evolution-data-server",
+        "number": "!333",
+        "title": "EWebDAVDiscoverContent: Cancel the running search on dispose",
+        "status": "Open",
+        "date": "2026-12-28",
+        "summary": "Open merge request on GNOME GitLab (auto-synced).",
+        "url": "https://gitlab.gnome.org/GNOME/evolution-data-server/-/merge_requests/333",
+        "tags": [
+          "GNOME",
+          "GitLab",
+          "MR"
+        ],
+        "source": "gitlab"
+      },
+      {
+        "id": "gnome-mr-evolution-data-server-332",
+        "org": "GNOME",
+        "repo": "GNOME/evolution-data-server",
+        "number": "!332",
+        "title": "ERemindersWidget: Fix a crash when the error bar is closed",
+        "status": "Open",
+        "date": "2026-12-28",
+        "summary": "Open merge request on GNOME GitLab (auto-synced).",
+        "url": "https://gitlab.gnome.org/GNOME/evolution-data-server/-/merge_requests/332",
+        "tags": [
+          "GNOME",
+          "GitLab",
+          "MR"
+        ],
+        "source": "gitlab"
+      },
+      {
+        "id": "gnome-issue-evolution-data-server-687",
+        "org": "GNOME",
+        "repo": "GNOME/evolution-data-server",
+        "number": "#687",
+        "title": "Issue discussion #687 in GNOME/evolution-data-server",
+        "status": "Issue",
+        "date": "2026-12-28",
+        "summary": "Contributed via issue discussion on GNOME GitLab.",
+        "url": "https://gitlab.gnome.org/GNOME/evolution-data-server/-/issues/687#note_2978143",
+        "tags": [
+          "GNOME",
+          "GitLab",
+          "Issue"
+        ],
+        "source": "gitlab"
+      },
+      {
+        "id": "gh-pr-7332903448",
+        "org": "pipe-cd",
+        "repo": "pipe-cd/pipecd",
+        "number": "#7932",
+        "title": "Guard IsPipeCDManagedTaskSet against nil TaskSet and tag pointers",
+        "status": "Merged",
+        "date": "2026-12-28",
+        "summary": "Merged pull request (auto-synced from GitHub).",
+        "url": "https://github.com/pipe-cd/pipecd/pull/7932",
+        "tags": [
+          "GitHub",
+          "PR Merged"
+        ],
+        "source": "github"
+      },
+      {
         "id": "gh-pr-7224373282",
         "org": "riscv",
         "repo": "riscv/riscv-unified-db",
         "number": "#3103",
         "title": "fix(isa): save xIE to xPIE and clear xIE on trap entry",
         "status": "Open",
-        "date": "2026-12-27",
+        "date": "2026-12-28",
         "summary": "Open pull request awaiting review (auto-synced from GitHub).",
         "url": "https://github.com/riscv/riscv-unified-db/pull/3103",
         "tags": [
@@ -567,16 +668,14 @@
     "gnome": {
       "handle": "utkarshk2k27",
       "profileUrl": "https://gitlab.gnome.org/utkarshk2k27",
-      "totalContributions": 44,
-      "activeDays": 17,
-      "mergeRequestsCount": 4,
-      "issuesCount": 5,
+      "totalContributions": 51,
+      "activeDays": 18,
+      "mergeRequestsCount": 8,
+      "issuesCount": 3,
       "projects": [
         "evolution-data-server",
         "gnome-calendar",
-        "librsvg",
-        "showtime",
-        "gnome-shell"
+        "librsvg"
       ],
       "calendar": {
         "2026-11-07": 6,
@@ -595,7 +694,8 @@
         "2026-12-17": 3,
         "2026-12-19": 2,
         "2026-12-21": 1,
-        "2026-12-22": 1
+        "2026-12-22": 1,
+        "2026-12-28": 7
       }
     },
     "hiddenOrgs": [
@@ -610,11 +710,11 @@
       "profileUrl": "https://leetcode.com/u/utkarsh_codex/",
       "rating": 0,
       "maxRating": 0,
-      "globalRank": "#3,853,416",
-      "solved": 34,
+      "globalRank": "#3,541,564",
+      "solved": 35,
       "easy": 34,
       "easyTotal": 983,
-      "medium": 0,
+      "medium": 1,
       "mediumTotal": 2168,
       "hard": 0,
       "hardTotal": 1005,
@@ -641,7 +741,7 @@
       "division": "Unrated",
       "globalRank": "—",
       "contests": 0,
-      "solved": 53,
+      "solved": 55,
       "ratingHistory": []
     },
     "logs": [
@@ -731,5 +831,5 @@
       ]
     }
   ],
-  "lastSyncedAt": "2026-12-28T04:26:50.421Z"
+  "lastSyncedAt": "2026-12-28T15:26:07.458Z"
 }
