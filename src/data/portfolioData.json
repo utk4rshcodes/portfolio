@@ -189,6 +189,17 @@
         "source": "gitlab"
       },
       {
+        "id": "gh-contrib-kubeflow",
+        "name": "kubeflow",
+        "handle": "@kubeflow",
+        "role": "Contributor",
+        "period": "Active 2026",
+        "reposCount": 1,
+        "url": "https://github.com/kubeflow",
+        "focus": "Pull requests submitted to kubeflow/spark-operator.",
+        "source": "github"
+      },
+      {
         "id": "gh-contrib-pipe-cd",
         "name": "pipe-cd",
         "handle": "@pipe-cd",
@@ -208,17 +219,6 @@
         "reposCount": 1,
         "url": "https://github.com/riscv",
         "focus": "Pull requests submitted to riscv/riscv-unified-db.",
-        "source": "github"
-      },
-      {
-        "id": "gh-contrib-kubeflow",
-        "name": "kubeflow",
-        "handle": "@kubeflow",
-        "role": "Contributor",
-        "period": "Active 2026",
-        "reposCount": 1,
-        "url": "https://github.com/kubeflow",
-        "focus": "Pull requests submitted to kubeflow/spark-operator.",
         "source": "github"
       },
       {
@@ -320,6 +320,22 @@
         "source": "gitlab"
       },
       {
+        "id": "gh-pr-7249395685",
+        "org": "kubeflow",
+        "repo": "kubeflow/spark-operator",
+        "number": "#3402",
+        "title": "fix(webhook): normalize ConfigMap mount paths before collision checks",
+        "status": "Open",
+        "date": "2026-12-28",
+        "summary": "Open pull request awaiting review (auto-synced from GitHub).",
+        "url": "https://github.com/kubeflow/spark-operator/pull/3402",
+        "tags": [
+          "GitHub",
+          "PR Open"
+        ],
+        "source": "github"
+      },
+      {
         "id": "gh-pr-7332903448",
         "org": "pipe-cd",
         "repo": "pipe-cd/pipecd",
@@ -393,22 +409,6 @@
         "date": "2026-12-25",
         "summary": "Open pull request awaiting review (auto-synced from GitHub).",
         "url": "https://github.com/riscv/riscv-unified-db/pull/3104",
-        "tags": [
-          "GitHub",
-          "PR Open"
-        ],
-        "source": "github"
-      },
-      {
-        "id": "gh-pr-7249395685",
-        "org": "kubeflow",
-        "repo": "kubeflow/spark-operator",
-        "number": "#3402",
-        "title": "fix(webhook): normalize ConfigMap mount paths before collision checks",
-        "status": "Open",
-        "date": "2026-12-24",
-        "summary": "Open pull request awaiting review (auto-synced from GitHub).",
-        "url": "https://github.com/kubeflow/spark-operator/pull/3402",
         "tags": [
           "GitHub",
           "PR Open"
@@ -668,7 +668,7 @@
     "gnome": {
       "handle": "utkarshk2k27",
       "profileUrl": "https://gitlab.gnome.org/utkarshk2k27",
-      "totalContributions": 51,
+      "totalContributions": 52,
       "activeDays": 18,
       "mergeRequestsCount": 8,
       "issuesCount": 3,
@@ -695,7 +695,7 @@
         "2026-12-19": 2,
         "2026-12-21": 1,
         "2026-12-22": 1,
-        "2026-12-28": 7
+        "2026-12-28": 8
       }
     },
     "hiddenOrgs": [
@@ -735,11 +735,11 @@
     "codechef": {
       "handle": "utk4rsh_cc",
       "profileUrl": "https://www.codechef.com/users/utk4rsh_cc",
-      "stars": 0,
-      "rating": 0,
+      "stars": 1,
+      "rating": 1147,
       "maxRating": 0,
-      "division": "Unrated",
-      "globalRank": "—",
+      "division": "Div 4",
+      "globalRank": "#34558",
       "contests": 0,
       "solved": 55,
       "ratingHistory": []
@@ -831,5 +831,5 @@
       ]
     }
   ],
-  "lastSyncedAt": "2026-12-28T15:26:07.458Z"
+  "lastSyncedAt": "2026-12-29T01:26:21.915Z"
 }
