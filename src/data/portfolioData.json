@@ -189,14 +189,14 @@
         "source": "gitlab"
       },
       {
-        "id": "gh-contrib-kubeflow",
-        "name": "kubeflow",
-        "handle": "@kubeflow",
+        "id": "gh-contrib-riscv",
+        "name": "riscv",
+        "handle": "@riscv",
         "role": "Contributor",
         "period": "Active 2026",
         "reposCount": 1,
-        "url": "https://github.com/kubeflow",
-        "focus": "Pull requests submitted to kubeflow/spark-operator.",
+        "url": "https://github.com/riscv",
+        "focus": "Pull requests submitted to riscv/riscv-unified-db.",
         "source": "github"
       },
       {
@@ -211,14 +211,14 @@
         "source": "github"
       },
       {
-        "id": "gh-contrib-riscv",
-        "name": "riscv",
-        "handle": "@riscv",
+        "id": "gh-contrib-kubeflow",
+        "name": "kubeflow",
+        "handle": "@kubeflow",
         "role": "Contributor",
         "period": "Active 2026",
         "reposCount": 1,
-        "url": "https://github.com/riscv",
-        "focus": "Pull requests submitted to riscv/riscv-unified-db.",
+        "url": "https://github.com/kubeflow",
+        "focus": "Pull requests submitted to kubeflow/spark-operator.",
         "source": "github"
       },
       {
@@ -234,6 +234,88 @@
       }
     ],
     "records": [
+      {
+        "id": "gnome-mr-evolution-data-server-337",
+        "org": "GNOME",
+        "repo": "GNOME/evolution-data-server",
+        "number": "!337",
+        "title": "e-time-utils: Retry %Y years below 1000 with a 2000-year offset",
+        "status": "Open",
+        "date": "2026-12-29",
+        "summary": "Open merge request on GNOME GitLab (auto-synced).",
+        "url": "https://gitlab.gnome.org/GNOME/evolution-data-server/-/merge_requests/337",
+        "tags": [
+          "GNOME",
+          "GitLab",
+          "MR"
+        ],
+        "source": "gitlab"
+      },
+      {
+        "id": "gnome-issue-evolution-data-server-688",
+        "org": "GNOME",
+        "repo": "GNOME/evolution-data-server",
+        "number": "#688",
+        "title": "Issue discussion #688 in GNOME/evolution-data-server",
+        "status": "Issue",
+        "date": "2026-12-29",
+        "summary": "Contributed via issue discussion on GNOME GitLab.",
+        "url": "https://gitlab.gnome.org/GNOME/evolution-data-server/-/issues/688#note_2978832",
+        "tags": [
+          "GNOME",
+          "GitLab",
+          "Issue"
+        ],
+        "source": "gitlab"
+      },
+      {
+        "id": "gh-pr-7224593165",
+        "org": "riscv",
+        "repo": "riscv/riscv-unified-db",
+        "number": "#3104",
+        "title": "fix(idl): truncate toward zero when constant-folding signed / and %",
+        "status": "Open",
+        "date": "2026-12-29",
+        "summary": "Open pull request awaiting review (auto-synced from GitHub).",
+        "url": "https://github.com/riscv/riscv-unified-db/pull/3104",
+        "tags": [
+          "GitHub",
+          "PR Open"
+        ],
+        "source": "github"
+      },
+      {
+        "id": "gh-pr-7356974916",
+        "org": "pipe-cd",
+        "repo": "pipe-cd/pipecd",
+        "number": "#7943",
+        "title": "Apply defaults when unmarshaling multicluster K8sCanaryRolloutStageOptions",
+        "status": "Open",
+        "date": "2026-12-29",
+        "summary": "Open pull request awaiting review (auto-synced from GitHub).",
+        "url": "https://github.com/pipe-cd/pipecd/pull/7943",
+        "tags": [
+          "GitHub",
+          "PR Open"
+        ],
+        "source": "github"
+      },
+      {
+        "id": "gh-pr-7351856365",
+        "org": "kubeflow",
+        "repo": "kubeflow/spark-operator",
+        "number": "#3419",
+        "title": "fix(controller): fall back to spark.ui.port when sparkUIOptions omits servicePort",
+        "status": "Open",
+        "date": "2026-12-29",
+        "summary": "Open pull request awaiting review (auto-synced from GitHub).",
+        "url": "https://github.com/kubeflow/spark-operator/pull/3419",
+        "tags": [
+          "GitHub",
+          "PR Open"
+        ],
+        "source": "github"
+      },
       {
         "id": "gnome-mr-evolution-data-server-336",
         "org": "GNOME",
@@ -393,22 +475,6 @@
         "date": "2026-12-27",
         "summary": "Open pull request awaiting review (auto-synced from GitHub).",
         "url": "https://github.com/kubeflow/spark-operator/pull/3417",
-        "tags": [
-          "GitHub",
-          "PR Open"
-        ],
-        "source": "github"
-      },
-      {
-        "id": "gh-pr-7224593165",
-        "org": "riscv",
-        "repo": "riscv/riscv-unified-db",
-        "number": "#3104",
-        "title": "fix(idl): truncate toward zero when constant-folding signed / and %",
-        "status": "Open",
-        "date": "2026-12-25",
-        "summary": "Open pull request awaiting review (auto-synced from GitHub).",
-        "url": "https://github.com/riscv/riscv-unified-db/pull/3104",
         "tags": [
           "GitHub",
           "PR Open"
@@ -668,10 +734,10 @@
     "gnome": {
       "handle": "utkarshk2k27",
       "profileUrl": "https://gitlab.gnome.org/utkarshk2k27",
-      "totalContributions": 52,
-      "activeDays": 18,
-      "mergeRequestsCount": 8,
-      "issuesCount": 3,
+      "totalContributions": 55,
+      "activeDays": 19,
+      "mergeRequestsCount": 9,
+      "issuesCount": 4,
       "projects": [
         "evolution-data-server",
         "gnome-calendar",
@@ -695,7 +761,8 @@
         "2026-12-19": 2,
         "2026-12-21": 1,
         "2026-12-22": 1,
-        "2026-12-28": 8
+        "2026-12-28": 8,
+        "2026-12-29": 3
       }
     },
     "hiddenOrgs": [
@@ -710,14 +777,14 @@
       "profileUrl": "https://leetcode.com/u/utkarsh_codex/",
       "rating": 0,
       "maxRating": 0,
-      "globalRank": "#3,541,564",
+      "globalRank": "#3,543,159",
       "solved": 35,
       "easy": 34,
       "easyTotal": 983,
       "medium": 1,
       "mediumTotal": 2168,
       "hard": 0,
-      "hardTotal": 1005,
+      "hardTotal": 1006,
       "badge": "Coder",
       "contests": 0
     },
@@ -831,5 +898,5 @@
       ]
     }
   ],
-  "lastSyncedAt": "2026-12-29T01:26:21.915Z"
+  "lastSyncedAt": "2026-12-29T14:26:59.365Z"
 }
