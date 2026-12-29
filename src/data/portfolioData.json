@@ -778,8 +778,8 @@
       "rating": 0,
       "maxRating": 0,
       "globalRank": "#3,543,159",
-      "solved": 35,
-      "easy": 34,
+      "solved": 36,
+      "easy": 35,
       "easyTotal": 983,
       "medium": 1,
       "mediumTotal": 2168,
@@ -898,5 +898,5 @@
       ]
     }
   ],
-  "lastSyncedAt": "2026-12-29T14:26:59.365Z"
+  "lastSyncedAt": "2026-12-29T22:59:57.587Z"
 }
