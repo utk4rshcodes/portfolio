@@ -231,20 +231,26 @@
         "url": "https://github.com/foss42",
         "focus": "Pull requests submitted to foss42/apidash.",
         "source": "github"
-      },
-      {
-        "id": "gh-contrib-ayush-archive",
-        "name": "ayush-archive",
-        "handle": "@ayush-archive",
-        "role": "Contributor",
-        "period": "Active 2026",
-        "reposCount": 1,
-        "url": "https://github.com/ayush-archive",
-        "focus": "Pull requests submitted to ayush-archive/Reverie-2k27.",
-        "source": "github"
       }
     ],
     "records": [
+      {
+        "id": "gnome-issue-evolution-data-server-688",
+        "org": "GNOME",
+        "repo": "GNOME/evolution-data-server",
+        "number": "#688",
+        "title": "Issue discussion #688 in GNOME/evolution-data-server",
+        "status": "Issue",
+        "date": "2026-12-30",
+        "summary": "Contributed via issue discussion on GNOME GitLab.",
+        "url": "https://gitlab.gnome.org/GNOME/evolution-data-server/-/issues/688#note_2980083",
+        "tags": [
+          "GNOME",
+          "GitLab",
+          "Issue"
+        ],
+        "source": "gitlab"
+      },
       {
         "id": "gh-pr-7351856365",
         "org": "kubeflow",
@@ -307,23 +313,6 @@
           "GNOME",
           "GitLab",
           "MR"
-        ],
-        "source": "gitlab"
-      },
-      {
-        "id": "gnome-issue-evolution-data-server-688",
-        "org": "GNOME",
-        "repo": "GNOME/evolution-data-server",
-        "number": "#688",
-        "title": "Issue discussion #688 in GNOME/evolution-data-server",
-        "status": "Issue",
-        "date": "2026-12-29",
-        "summary": "Contributed via issue discussion on GNOME GitLab.",
-        "url": "https://gitlab.gnome.org/GNOME/evolution-data-server/-/issues/688#note_2978832",
-        "tags": [
-          "GNOME",
-          "GitLab",
-          "Issue"
         ],
         "source": "gitlab"
       },
@@ -559,38 +548,6 @@
         "source": "gitlab"
       },
       {
-        "id": "gh-pr-7157297255",
-        "org": "ayush-archive",
-        "repo": "ayush-archive/Reverie-2k27",
-        "number": "#12",
-        "title": "fix(mobile): crisp landscape Phaser text and larger Desktop-site touch controls",
-        "status": "Merged",
-        "date": "2026-12-21",
-        "summary": "Merged pull request (auto-synced from GitHub).",
-        "url": "https://github.com/ayush-archive/Reverie-2k27/pull/12",
-        "tags": [
-          "GitHub",
-          "PR Merged"
-        ],
-        "source": "github"
-      },
-      {
-        "id": "gh-pr-7150036262",
-        "org": "ayush-archive",
-        "repo": "ayush-archive/Reverie-2k27",
-        "number": "#6",
-        "title": "fix: recover from stale lazy-loaded chunk errors after deploys",
-        "status": "Merged",
-        "date": "2026-12-21",
-        "summary": "Merged pull request (auto-synced from GitHub).",
-        "url": "https://github.com/ayush-archive/Reverie-2k27/pull/6",
-        "tags": [
-          "GitHub",
-          "PR Merged"
-        ],
-        "source": "github"
-      },
-      {
         "id": "gh-pr-7109677230",
         "org": "riscv",
         "repo": "riscv/riscv-unified-db",
@@ -638,38 +595,6 @@
           "Issue"
         ],
         "source": "gitlab"
-      },
-      {
-        "id": "gh-pr-7119028034",
-        "org": "ayush-archive",
-        "repo": "ayush-archive/Reverie-2k27",
-        "number": "#3",
-        "title": "fix(arcade): allow navigating back to START/HUB island and open Main …",
-        "status": "Closed",
-        "date": "2026-12-19",
-        "summary": "Closed pull request (auto-synced from GitHub).",
-        "url": "https://github.com/ayush-archive/Reverie-2k27/pull/3",
-        "tags": [
-          "GitHub",
-          "PR Closed"
-        ],
-        "source": "github"
-      },
-      {
-        "id": "gh-pr-7107760634",
-        "org": "ayush-archive",
-        "repo": "ayush-archive/Reverie-2k27",
-        "number": "#2",
-        "title": "Utkarsh",
-        "status": "Merged",
-        "date": "2026-12-19",
-        "summary": "Merged pull request (auto-synced from GitHub).",
-        "url": "https://github.com/ayush-archive/Reverie-2k27/pull/2",
-        "tags": [
-          "GitHub",
-          "PR Merged"
-        ],
-        "source": "github"
       },
       {
         "id": "gh-pr-7100493178",
@@ -809,8 +734,8 @@
     "gnome": {
       "handle": "utkarshk2k27",
       "profileUrl": "https://gitlab.gnome.org/utkarshk2k27",
-      "totalContributions": 55,
-      "activeDays": 19,
+      "totalContributions": 56,
+      "activeDays": 20,
       "mergeRequestsCount": 9,
       "issuesCount": 4,
       "projects": [
@@ -837,7 +762,8 @@
         "2026-12-21": 1,
         "2026-12-22": 1,
         "2026-12-28": 8,
-        "2026-12-29": 3
+        "2026-12-29": 3,
+        "2026-12-30": 1
       }
     },
     "hiddenOrgs": [
@@ -853,8 +779,8 @@
       "rating": 0,
       "maxRating": 0,
       "globalRank": "#3,489,656",
-      "solved": 36,
-      "easy": 35,
+      "solved": 37,
+      "easy": 36,
       "easyTotal": 983,
       "medium": 1,
       "mediumTotal": 2168,
@@ -878,12 +804,12 @@
       "handle": "utk4rsh_cc",
       "profileUrl": "https://www.codechef.com/users/utk4rsh_cc",
       "stars": 1,
-      "rating": 1147,
-      "maxRating": 0,
+      "rating": 879,
+      "maxRating": 879,
       "division": "Div 4",
-      "globalRank": "#34558",
-      "contests": 0,
-      "solved": 55,
+      "globalRank": "#169402",
+      "contests": 1,
+      "solved": 57,
       "ratingHistory": []
     },
     "logs": [
@@ -973,5 +899,5 @@
       ]
     }
   ],
-  "lastSyncedAt": "2026-12-30T13:34:25.727Z"
+  "lastSyncedAt": "2026-12-30T23:13:13.277Z"
 }
