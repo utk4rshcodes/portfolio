@@ -189,6 +189,17 @@
         "source": "gitlab"
       },
       {
+        "id": "gh-contrib-kubeflow",
+        "name": "kubeflow",
+        "handle": "@kubeflow",
+        "role": "Contributor",
+        "period": "Active 2026",
+        "reposCount": 1,
+        "url": "https://github.com/kubeflow",
+        "focus": "Pull requests submitted to kubeflow/spark-operator.",
+        "source": "github"
+      },
+      {
         "id": "gh-contrib-riscv",
         "name": "riscv",
         "handle": "@riscv",
@@ -211,17 +222,6 @@
         "source": "github"
       },
       {
-        "id": "gh-contrib-kubeflow",
-        "name": "kubeflow",
-        "handle": "@kubeflow",
-        "role": "Contributor",
-        "period": "Active 2026",
-        "reposCount": 1,
-        "url": "https://github.com/kubeflow",
-        "focus": "Pull requests submitted to kubeflow/spark-operator.",
-        "source": "github"
-      },
-      {
         "id": "gh-contrib-foss42",
         "name": "foss42",
         "handle": "@foss42",
@@ -234,6 +234,22 @@
       }
     ],
     "records": [
+      {
+        "id": "gh-pr-7249395685",
+        "org": "kubeflow",
+        "repo": "kubeflow/spark-operator",
+        "number": "#3402",
+        "title": "fix(webhook): normalize ConfigMap mount paths before collision checks",
+        "status": "Open",
+        "date": "2026-12-30",
+        "summary": "Open pull request awaiting review (auto-synced from GitHub).",
+        "url": "https://github.com/kubeflow/spark-operator/pull/3402",
+        "tags": [
+          "GitHub",
+          "PR Open"
+        ],
+        "source": "github"
+      },
       {
         "id": "gnome-mr-evolution-data-server-337",
         "org": "GNOME",
@@ -400,22 +416,6 @@
           "Issue"
         ],
         "source": "gitlab"
-      },
-      {
-        "id": "gh-pr-7249395685",
-        "org": "kubeflow",
-        "repo": "kubeflow/spark-operator",
-        "number": "#3402",
-        "title": "fix(webhook): normalize ConfigMap mount paths before collision checks",
-        "status": "Open",
-        "date": "2026-12-28",
-        "summary": "Open pull request awaiting review (auto-synced from GitHub).",
-        "url": "https://github.com/kubeflow/spark-operator/pull/3402",
-        "tags": [
-          "GitHub",
-          "PR Open"
-        ],
-        "source": "github"
       },
       {
         "id": "gh-pr-7332903448",
@@ -898,5 +898,5 @@
       ]
     }
   ],
-  "lastSyncedAt": "2026-12-29T22:59:57.587Z"
+  "lastSyncedAt": "2026-12-30T04:42:28.805Z"
 }
