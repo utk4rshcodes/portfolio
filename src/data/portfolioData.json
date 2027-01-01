@@ -795,8 +795,8 @@
       "rating": 0,
       "maxRating": 0,
       "globalRank": "#3,154,877",
-      "solved": 43,
-      "easy": 39,
+      "solved": 44,
+      "easy": 40,
       "easyTotal": 983,
       "medium": 4,
       "mediumTotal": 2168,
@@ -820,11 +820,11 @@
       "handle": "utk4rsh_cc",
       "profileUrl": "https://www.codechef.com/users/utk4rsh_cc",
       "stars": 1,
-      "rating": 1147,
-      "maxRating": 0,
+      "rating": 879,
+      "maxRating": 885,
       "division": "Div 4",
-      "globalRank": "#34558",
-      "contests": 0,
+      "globalRank": "#169402",
+      "contests": 1,
       "solved": 57,
       "ratingHistory": []
     },
@@ -915,5 +915,5 @@
       ]
     }
   ],
-  "lastSyncedAt": "2027-01-01T14:24:50.598Z"
+  "lastSyncedAt": "2027-01-01T23:10:55.364Z"
 }
