@@ -189,6 +189,17 @@
         "source": "gitlab"
       },
       {
+        "id": "gh-contrib-pipe-cd",
+        "name": "pipe-cd",
+        "handle": "@pipe-cd",
+        "role": "Contributor",
+        "period": "Active 2027",
+        "reposCount": 1,
+        "url": "https://github.com/pipe-cd",
+        "focus": "Pull requests submitted to pipe-cd/pipecd.",
+        "source": "github"
+      },
+      {
         "id": "gh-contrib-kubeflow",
         "name": "kubeflow",
         "handle": "@kubeflow",
@@ -197,17 +208,6 @@
         "reposCount": 1,
         "url": "https://github.com/kubeflow",
         "focus": "Pull requests submitted to kubeflow/spark-operator.",
-        "source": "github"
-      },
-      {
-        "id": "gh-contrib-pipe-cd",
-        "name": "pipe-cd",
-        "handle": "@pipe-cd",
-        "role": "Contributor",
-        "period": "Active 2026",
-        "reposCount": 1,
-        "url": "https://github.com/pipe-cd",
-        "focus": "Pull requests submitted to pipe-cd/pipecd.",
         "source": "github"
       },
       {
@@ -234,6 +234,22 @@
       }
     ],
     "records": [
+      {
+        "id": "gh-pr-7424737009",
+        "org": "pipe-cd",
+        "repo": "pipe-cd/pipecd",
+        "number": "#7998",
+        "title": "Include Secret stringData when computing config-hash annotation",
+        "status": "Open",
+        "date": "2027-01-01",
+        "summary": "Open pull request awaiting review (auto-synced from GitHub).",
+        "url": "https://github.com/pipe-cd/pipecd/pull/7998",
+        "tags": [
+          "GitHub",
+          "PR Open"
+        ],
+        "source": "github"
+      },
       {
         "id": "gh-pr-7249395685",
         "org": "kubeflow",
@@ -778,11 +794,11 @@
       "profileUrl": "https://leetcode.com/u/utkarsh_codex/",
       "rating": 0,
       "maxRating": 0,
-      "globalRank": "#3,290,202",
-      "solved": 42,
+      "globalRank": "#3,154,877",
+      "solved": 43,
       "easy": 39,
       "easyTotal": 983,
-      "medium": 3,
+      "medium": 4,
       "mediumTotal": 2168,
       "hard": 0,
       "hardTotal": 1006,
@@ -899,5 +915,5 @@
       ]
     }
   ],
-  "lastSyncedAt": "2027-01-01T05:03:26.602Z"
+  "lastSyncedAt": "2027-01-01T14:24:50.598Z"
 }
